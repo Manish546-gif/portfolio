@@ -26,7 +26,7 @@ test("scroll mix and manual pinning without starting a browser or audio device",
       "./water.js",
       new URL("../src/story/water.js", import.meta.url).href,
     )
-    .replace(/import (\w+) from '.*?\.mp3'/g, "const $1='fixture'");
+    .replace(/import (\w+) from ['"].*?\.mp3['"]/g, "const $1='fixture'");
   const audio = await import(
     "data:text/javascript;base64," + Buffer.from(code).toString("base64")
   );
