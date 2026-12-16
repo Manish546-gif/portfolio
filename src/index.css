@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-
-
-
-
 :root {
   --stair-dark: #ffffff;
   --stair-light: #09090b;
@@ -23,13 +19,13 @@ body {
 }
 
 p {
-  font-family: 'PPEditorialNew', sans-serif;
+  font-family: "PPEditorialNew", sans-serif;
 }
 
 li {
-  font-family: 'PPEditorialNew', sans-serif;
+  font-family: "PPEditorialNew", sans-serif;
 }
-::-webkit-scrollbar{
+::-webkit-scrollbar {
   display: none;
 }
 
@@ -61,54 +57,55 @@ li {
 }
 
 @font-face {
-  font-family: 'GermaniaOne';
-  src: url('/GermaniaOne-Regular.ttf') format('truetype');
+  font-family: "GermaniaOne";
+  src: url("/GermaniaOne-Regular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Compacta';
-  src: url('/Bangers-Regular.ttf') format('truetype');
+  font-family: "Compacta";
+  src: url("/Bangers-Regular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
 @font-face {
-  font-family: 'FleurDeLeah';
-  src: url('/FleurDeLeah-Regular.ttf') format('truetype');
+  font-family: "FleurDeLeah";
+  src: url("/FleurDeLeah-Regular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
 @font-face {
-  font-family: 'thunder-blackl';
-  src: url('/Thunder-BlackLC.ttf') format('truetype');
+  font-family: "thunder-blackl";
+  src: url("/Thunder-BlackLC.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'PPEditorialNew';
-  src: url('/PPEditorialNew-UltralightItalic.otf') format('opentype');
+  font-family: "PPEditorialNew";
+  src: url("/PPEditorialNew-UltralightItalic.otf") format("opentype");
   font-weight: 200;
   font-style: italic;
 }
 
 @font-face {
-  font-family: 'PPPlayground';
-  src: url('/PPPlayground-Medium.otf') format('opentype');
+  font-family: "PPPlayground";
+  src: url("/PPPlayground-Medium.otf") format("opentype");
   font-weight: 500;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Splash';
-  src: url('/Splash-Regular.ttf') format('truetype');
+  font-family: "Splash";
+  src: url("/Splash-Regular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
 
 @keyframes blob {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0, 0) scale(1);
   }
   25% {

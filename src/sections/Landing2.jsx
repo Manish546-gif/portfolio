@@ -55,22 +55,30 @@ const Landing2 = () => {
                 letterSpacing: "0.08em",
               }}
             >
-              ENGINEERING INTELLIGENT SYSTEMS WITH MODERN
-              WEB TECHNOLOGIES AND MACHINE LEARNING.
+              ENGINEERING INTELLIGENT SYSTEMS WITH MODERN WEB TECHNOLOGIES AND
+              MACHINE LEARNING.
             </p>
           </div>
 
           {/* Center Logo */}
           <div className="min-h-32 md:h-110 w-full md:w-1/3 flex justify-center items-center py-8 md:py-0">
             <div className="h-32 md:h-45 border border-[#1a0a14] gap-10 md:gap-17 w-70 md:w-120 rounded-full flex justify-center items-center">
-              <img className="h-9 md:h-9 w-9 md:w-9 rotate-star rounded-lg" src={star} alt="" />
+              <img
+                className="h-9 md:h-9 w-9 md:w-9 rotate-star rounded-lg"
+                src={star}
+                alt=""
+              />
               <h1
                 className="text-[#1a0a14] text-5xl sm:text-[4rem] md:text-[6rem]"
                 style={{ fontFamily: "FleurDeLeah" }}
               >
                 MK
               </h1>
-              <img className="h-9 md:h-9 w-9 md:w-9 rotate-star rounded-lg" src={star} alt="" />
+              <img
+                className="h-9 md:h-9 w-9 md:w-9 rotate-star rounded-lg"
+                src={star}
+                alt=""
+              />
             </div>
           </div>
 
@@ -83,8 +91,8 @@ const Landing2 = () => {
                 letterSpacing: "0.08em",
               }}
             >
-              I BUILD LANGCHAIN AGENTS, RAG PIPELINES & FULL-STACK APPS
-              THAT SOLVE REAL-WORLD PROBLEMS AT SCALE.
+              I BUILD LANGCHAIN AGENTS, RAG PIPELINES & FULL-STACK APPS THAT
+              SOLVE REAL-WORLD PROBLEMS AT SCALE.
             </p>
           </div>
         </div>
@@ -117,15 +125,16 @@ const Landing2 = () => {
               {/* Top Heading */}
               <div className="w-full md:h-1/4 flex items-center justify-center py-4 md:py-0">
                 <p
-                 style={{
-                fontFamily: "PPEditorialNew",
-                letterSpacing: "0.08em",
-              }}
+                  style={{
+                    fontFamily: "PPEditorialNew",
+                    letterSpacing: "0.08em",
+                  }}
                   className="text-white text-[1.5rem] sm:text-[2rem] md:text-[2.4rem] leading-none text-center"
                 >
                   <span className="italic text-gray-500">
                     I am a developer specializing
-                    <br />in ML systems & product engineering
+                    <br />
+                    in ML systems & product engineering
                   </span>
                   <span className="text-[#1a0a14]">
                     {" "}
@@ -151,9 +160,9 @@ const Landing2 = () => {
               <div className="w-full md:h-1/4 flex items-center justify-center px-4 md:px-8 py-4 md:py-0">
                 <p
                   style={{
-                fontFamily: "PPEditorialNew",
-                letterSpacing: "0.08em",
-              }}
+                    fontFamily: "PPEditorialNew",
+                    letterSpacing: "0.08em",
+                  }}
                   className="text-white text-[1.5rem] sm:text-[2rem] md:text-[2.4rem] leading-none text-center"
                 >
                   <span className="italic text-gray-500">

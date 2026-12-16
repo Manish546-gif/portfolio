@@ -29,10 +29,22 @@ const PILLARS = [
 ];
 
 const PROCESS_STEPS = [
-  { step: "ANALYZE", desc: "Understand the product goals, constraints, and real-world requirements." },
-  { step: "ARCHITECT", desc: "Design the system. Choose models, architecture, and frameworks that fit." },
-  { step: "BUILD", desc: "Write clear, maintainable code. From applications to ML pipelines, every detail matters." },
-  { step: "OPTIMIZE", desc: "Iterate and refine. Profile, test, and scale for production-grade performance." },
+  {
+    step: "ANALYZE",
+    desc: "Understand the product goals, constraints, and real-world requirements.",
+  },
+  {
+    step: "ARCHITECT",
+    desc: "Design the system. Choose models, architecture, and frameworks that fit.",
+  },
+  {
+    step: "BUILD",
+    desc: "Write clear, maintainable code. From applications to ML pipelines, every detail matters.",
+  },
+  {
+    step: "OPTIMIZE",
+    desc: "Iterate and refine. Profile, test, and scale for production-grade performance.",
+  },
 ];
 
 const CORE_BELIEF =
@@ -289,50 +301,78 @@ export default function MyPhilosophy() {
       }
     `;
     document.head.appendChild(s);
-    return () => { document.getElementById("philosophy-anim-styles-v3")?.remove(); };
+    return () => {
+      document.getElementById("philosophy-anim-styles-v3")?.remove();
+    };
   }, []);
 
   /* ── intersection observers ── */
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
     const root = sectionRef.current;
-    
+
     if (isMobile) {
       // Mobile: trigger animations immediately on mount
       setTimeout(() => {
         setEntered(true);
-        
+
         // Force all animated elements to show
-        root?.querySelectorAll('.phv3-char').forEach(el => el.classList.add('phv3-entered'));
-        root?.querySelectorAll('.phv3-clip').forEach(el => el.classList.add('phv3-entered'));
-        root?.querySelectorAll('.phv3-fadeup').forEach(el => el.classList.add('phv3-entered'));
-        root?.querySelectorAll('.phv3-pillar').forEach(el => el.classList.add('phv3-entered'));
-        root?.querySelectorAll('.phv3-step').forEach(el => el.classList.add('phv3-process-visible'));
-        
-        if (processRef.current) processRef.current.classList.add("phv3-process-visible");
-        if (beliefRef.current) beliefRef.current.classList.add("phv3-belief-visible");
+        root
+          ?.querySelectorAll(".phv3-char")
+          .forEach((el) => el.classList.add("phv3-entered"));
+        root
+          ?.querySelectorAll(".phv3-clip")
+          .forEach((el) => el.classList.add("phv3-entered"));
+        root
+          ?.querySelectorAll(".phv3-fadeup")
+          .forEach((el) => el.classList.add("phv3-entered"));
+        root
+          ?.querySelectorAll(".phv3-pillar")
+          .forEach((el) => el.classList.add("phv3-entered"));
+        root
+          ?.querySelectorAll(".phv3-step")
+          .forEach((el) => el.classList.add("phv3-process-visible"));
+
+        if (processRef.current)
+          processRef.current.classList.add("phv3-process-visible");
+        if (beliefRef.current)
+          beliefRef.current.classList.add("phv3-belief-visible");
       }, 50);
     } else {
       // Desktop: use IntersectionObserver
       const observe = (ref, className) => {
         if (!ref) return;
-        const obs = new IntersectionObserver(([e]) => {
-          if (e.isIntersecting) { ref.classList.add(className); obs.disconnect(); }
-        }, { threshold: 0.12 });
+        const obs = new IntersectionObserver(
+          ([e]) => {
+            if (e.isIntersecting) {
+              ref.classList.add(className);
+              obs.disconnect();
+            }
+          },
+          { threshold: 0.12 },
+        );
         obs.observe(ref);
         return obs;
       };
 
       if (root) {
-        const obs = new IntersectionObserver(([e]) => {
-          if (e.isIntersecting) { setEntered(true); obs.disconnect(); }
-        }, { threshold: 0.08 });
+        const obs = new IntersectionObserver(
+          ([e]) => {
+            if (e.isIntersecting) {
+              setEntered(true);
+              obs.disconnect();
+            }
+          },
+          { threshold: 0.08 },
+        );
         obs.observe(root);
       }
 
       const o1 = observe(processRef.current, "phv3-process-visible");
       const o2 = observe(beliefRef.current, "phv3-belief-visible");
-      return () => { [o1,o2].forEach(o => o?.disconnect()); };
+      return () => {
+        [o1, o2].forEach((o) => o?.disconnect());
+      };
     }
   }, []);
 
@@ -369,69 +409,98 @@ export default function MyPhilosophy() {
         <div className="phv3-noise" />
 
         {/* ── decorative vertical rule (hidden on mobile) ── */}
-        <div style={{
-          position: "absolute", left: "53%", top: 0, bottom: 0, width: "1px",
-          background: "linear-gradient(to bottom, transparent 0%, rgba(26,10,20,0.08) 20%, rgba(26,10,20,0.08) 80%, transparent 100%)",
-          zIndex: 2, pointerEvents: "none",
-          display: window.innerWidth < 768 ? "none" : "block"
-        }} />
+        <div
+          style={{
+            position: "absolute",
+            left: "53%",
+            top: 0,
+            bottom: 0,
+            width: "1px",
+            background:
+              "linear-gradient(to bottom, transparent 0%, rgba(26,10,20,0.08) 20%, rgba(26,10,20,0.08) 80%, transparent 100%)",
+            zIndex: 2,
+            pointerEvents: "none",
+            display: window.innerWidth < 768 ? "none" : "block",
+          }}
+        />
 
         {/* ── main two-column body (stacks on mobile) ── */}
-        <div style={{
-          display: "flex", 
-          flexDirection: window.innerWidth < 768 ? "column" : "row",
-          width: "100%", 
-          position: "relative", 
-          zIndex: 2 
-        }}>
-
+        <div
+          style={{
+            display: "flex",
+            flexDirection: window.innerWidth < 768 ? "column" : "row",
+            width: "100%",
+            position: "relative",
+            zIndex: 2,
+          }}
+        >
           {/* ══ LEFT COLUMN ══ */}
-          <div style={{ 
-            width: window.innerWidth < 768 ? "100%" : "53%", 
-            paddingLeft: window.innerWidth < 768 ? 16 : 64, 
-            paddingRight: window.innerWidth < 768 ? 16 : 56, 
-            paddingTop: window.innerWidth < 768 ? 32 : 56, 
-            paddingBottom: window.innerWidth < 768 ? 32 : 64, 
-            display: "flex", 
-            flexDirection: "column", 
-            gap: 0 
-          }}>
-
+          <div
+            style={{
+              width: window.innerWidth < 768 ? "100%" : "53%",
+              paddingLeft: window.innerWidth < 768 ? 16 : 64,
+              paddingRight: window.innerWidth < 768 ? 16 : 56,
+              paddingTop: window.innerWidth < 768 ? 32 : 56,
+              paddingBottom: window.innerWidth < 768 ? 32 : 64,
+              display: "flex",
+              flexDirection: "column",
+              gap: 0,
+            }}
+          >
             {/* Big heading */}
-            <div style={{ lineHeight: 0.88, userSelect: "none", marginBottom: 48 }}>
+            <div
+              style={{ lineHeight: 0.88, userSelect: "none", marginBottom: 48 }}
+            >
               {/* MY */}
-              <div style={{ position: "relative", display: "inline-block", width: "100%" }}>
-                <div style={{
-                  fontFamily: "Compacta",
-                  color: "#1a0a14",
-                  fontSize: "clamp(120px,13vw,180px)",
-                  lineHeight: 0.88,
-                  fontWeight: 400,
-                  letterSpacing: "0.02em",
-                }}>
+              <div
+                style={{
+                  position: "relative",
+                  display: "inline-block",
+                  width: "100%",
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: "Compacta",
+                    color: "#1a0a14",
+                    fontSize: "clamp(120px,13vw,180px)",
+                    lineHeight: 0.88,
+                    fontWeight: 400,
+                    letterSpacing: "0.02em",
+                  }}
+                >
                   {splitChars("MY")}
                 </div>
-              
               </div>
 
               {/* PHILOSOPHY */}
-              <div style={{ position: "relative", display: "inline-block", width: "100%", marginTop: "-0.04em" }}>
-                <div style={{
-                  fontFamily: "Compacta",
-                  color: "#1a0a14",
-                  fontSize: "clamp(75px,9vw,180px)",
-                  lineHeight: 0.9,
-                  fontWeight: 400,
-                  letterSpacing: "0.03em",
-                }}>
+              <div
+                style={{
+                  position: "relative",
+                  display: "inline-block",
+                  width: "100%",
+                  marginTop: "-0.04em",
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: "Compacta",
+                    color: "#1a0a14",
+                    fontSize: "clamp(75px,9vw,180px)",
+                    lineHeight: 0.9,
+                    fontWeight: 400,
+                    letterSpacing: "0.03em",
+                  }}
+                >
                   {splitChars("PHILOSOPHY")}
                 </div>
-               
               </div>
             </div>
 
             {/* ── pillars ── */}
-            <div className="phv3-label" style={{ "--delay": 300 }}>Core Pillars</div>
+            <div className="phv3-label" style={{ "--delay": 300 }}>
+              Core Pillars
+            </div>
 
             <div ref={pillarsRef}>
               {PILLARS.map((p, i) => (
@@ -455,43 +524,44 @@ export default function MyPhilosophy() {
               ))}
             </div>
 
-
             {/* ── svg signature flourish ── */}
-           
           </div>
 
           {/* ══ RIGHT COLUMN ══ */}
-          <div style={{ 
-            width: window.innerWidth < 768 ? "100%" : "47%", 
-            paddingLeft: window.innerWidth < 768 ? 16 : 56, 
-            paddingRight: window.innerWidth < 768 ? 16 : 64, 
-            paddingTop: window.innerWidth < 768 ? 32 : 56, 
-            paddingBottom: window.innerWidth < 768 ? 32 : 64, 
-            display: "flex", 
-            flexDirection: "column", 
-            gap: 0 
-          }}>
-
+          <div
+            style={{
+              width: window.innerWidth < 768 ? "100%" : "47%",
+              paddingLeft: window.innerWidth < 768 ? 16 : 56,
+              paddingRight: window.innerWidth < 768 ? 16 : 64,
+              paddingTop: window.innerWidth < 768 ? 32 : 56,
+              paddingBottom: window.innerWidth < 768 ? 32 : 64,
+              display: "flex",
+              flexDirection: "column",
+              gap: 0,
+            }}
+          >
             {/* ── core belief quote ── */}
             <div style={{ marginBottom: 56 }}>
               <div className="phv3-label">Manifesto</div>
 
               {/* large opening quote mark */}
-              <div style={{
-                fontFamily: 'PPEditorialNew',
-                fontSize: 80,
-                color: "rgba(212,96,122,0.15)",
-                lineHeight: 1,
-                marginBottom: -24,
-                userSelect: "none",
-              }}>
+              <div
+                style={{
+                  fontFamily: "PPEditorialNew",
+                  fontSize: 80,
+                  color: "rgba(212,96,122,0.15)",
+                  lineHeight: 1,
+                  marginBottom: -24,
+                  userSelect: "none",
+                }}
+              >
                 "
               </div>
 
               <div
                 ref={beliefRef}
                 style={{
-                  fontFamily: 'PPEditorialNew',
+                  fontFamily: "PPEditorialNew",
                   fontStyle: "italic",
                   fontWeight: 400,
                   color: "#1a0a14",
@@ -503,14 +573,18 @@ export default function MyPhilosophy() {
                 {splitWords(CORE_BELIEF)}
               </div>
 
-              <div style={{
-                marginTop: 20,
-                fontFamily: 'PPEditorialNew',
-                fontSize: 10,
-                letterSpacing: "0.14em",
-                color: "rgba(26,10,20,0.35)",
-                display: "flex", alignItems: "center", gap: 10,
-              }}>
+              <div
+                style={{
+                  marginTop: 20,
+                  fontFamily: "PPEditorialNew",
+                  fontSize: 10,
+                  letterSpacing: "0.14em",
+                  color: "rgba(26,10,20,0.35)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                }}
+              >
                 <div style={{ width: 24, height: 1, background: "#d4607a" }} />
                 PERSONAL CREDO
               </div>
@@ -538,37 +612,57 @@ export default function MyPhilosophy() {
             </div>
 
             <div className="phv3-line" style={{ marginBottom: 48 }} />
-
           </div>
         </div>
 
         {/* ── bottom accent bar ── */}
-        <div style={{
-          borderTop: "1px solid rgba(26,10,20,0.08)",
-          display: "flex", 
-          flexDirection: window.innerWidth < 768 ? "column" : "row",
-          alignItems: "center", 
-          justifyContent: window.innerWidth < 768 ? "center" : "space-between",
-          padding: window.innerWidth < 768 ? "12px 16px" : "14px 64px",
-          position: "relative", 
-          zIndex: 3,
-          gap: window.innerWidth < 768 ? 8 : 0,
-        }}>
-          <span style={{ fontFamily: 'PPEditorialNew', fontSize: 10, letterSpacing: "0.15em", color: "rgba(26,10,20,0.28)" }}>
+        <div
+          style={{
+            borderTop: "1px solid rgba(26,10,20,0.08)",
+            display: "flex",
+            flexDirection: window.innerWidth < 768 ? "column" : "row",
+            alignItems: "center",
+            justifyContent:
+              window.innerWidth < 768 ? "center" : "space-between",
+            padding: window.innerWidth < 768 ? "12px 16px" : "14px 64px",
+            position: "relative",
+            zIndex: 3,
+            gap: window.innerWidth < 768 ? 8 : 0,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "PPEditorialNew",
+              fontSize: 10,
+              letterSpacing: "0.15em",
+              color: "rgba(26,10,20,0.28)",
+            }}
+          >
             DESIGN × CRAFT × PURPOSE
           </span>
           <div style={{ display: "flex", gap: 6 }}>
             {[...Array(4)].map((_, i) => (
-              <div key={i} style={{
-                width: hoveredPillar === i ? 20 : 6,
-                height: 2,
-                background: hoveredPillar === i ? "#d4607a" : "rgba(26,10,20,0.18)",
-                borderRadius: 2,
-                transition: "all .3s ease",
-              }} />
+              <div
+                key={i}
+                style={{
+                  width: hoveredPillar === i ? 20 : 6,
+                  height: 2,
+                  background:
+                    hoveredPillar === i ? "#d4607a" : "rgba(26,10,20,0.18)",
+                  borderRadius: 2,
+                  transition: "all .3s ease",
+                }}
+              />
             ))}
           </div>
-          <span style={{ fontFamily: 'PPEditorialNew', fontSize: 10, letterSpacing: "0.15em", color: "rgba(26,10,20,0.28)" }}>
+          <span
+            style={{
+              fontFamily: "PPEditorialNew",
+              fontSize: 10,
+              letterSpacing: "0.15em",
+              color: "rgba(26,10,20,0.28)",
+            }}
+          >
             ©{new Date().getFullYear()}
           </span>
         </div>

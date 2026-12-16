@@ -1,18 +1,86 @@
-.skills a {color:var(--highlight);text-decoration:underline;text-underline-offset:4px}
-#write,#contact-form form button {background:var(--paper);color:#090a0c;border-radius:28px;padding:13px 20px;font-weight:600}
-#write {margin-left:24px;vertical-align:middle}
-#write:hover,#contact-form form button:hover {background:var(--highlight)}
-#contact-form {width:min(440px,92vw);background:#11141a;color:white;border:1px solid #fff3;border-radius:22px;padding:clamp(20px,4vw,32px)}
-#contact-form::backdrop {background:#04060bbc;backdrop-filter:blur(10px)}
-#contact-form form,#contact-form label {display:grid;gap:15px}
-#contact-form label {gap:6px}
-#contact-form h2 {font-size:32px;margin-bottom:8px}
-#contact-form :is(input:not([hidden]),textarea) {border:1px solid #ffffff40;background:#0005;padding:12px;color:white;border-radius:10px;width:100%;font:inherit;font-size:16px;resize:vertical}
-#contact-form a {color:var(--highlight);text-decoration:underline}
-#contact-form output:empty {display:none}
-@media(max-width:680px){.closing .email{display:block;width:fit-content;margin:14px 0}#write{margin:0 0 18px}}
-@media(pointer:fine) and (prefers-reduced-motion:no-preference) {
+.skills a {
+  color: var(--highlight);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#write,
+#contact-form form button {
+  background: var(--paper);
+  color: #090a0c;
+  border-radius: 28px;
+  padding: 13px 20px;
+  font-weight: 600;
+}
+#write {
+  margin-left: 24px;
+  vertical-align: middle;
+}
+#write:hover,
+#contact-form form button:hover {
+  background: var(--highlight);
+}
+#contact-form {
+  width: min(440px, 92vw);
+  background: #11141a;
+  color: white;
+  border: 1px solid #fff3;
+  border-radius: 22px;
+  padding: clamp(20px, 4vw, 32px);
+}
+#contact-form::backdrop {
+  background: #04060bbc;
+  backdrop-filter: blur(10px);
+}
+#contact-form form,
+#contact-form label {
+  display: grid;
+  gap: 15px;
+}
+#contact-form label {
+  gap: 6px;
+}
+#contact-form h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+#contact-form :is(input:not([hidden]), textarea) {
+  border: 1px solid #ffffff40;
+  background: #0005;
+  padding: 12px;
+  color: white;
+  border-radius: 10px;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+#contact-form a {
+  color: var(--highlight);
+  text-decoration: underline;
+}
+#contact-form output:empty {
+  display: none;
+}
+@media (max-width: 680px) {
+  .closing .email {
+    display: block;
+    width: fit-content;
+    margin: 14px 0;
+  }
+  #write {
+    margin: 0 0 18px;
+  }
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .rendering:not(:has(dialog[open])):after {
-    background-image:radial-gradient(circle at var(--mx,-50px) var(--my,-50px),transparent 8px,#fff8 9px,transparent 10px),linear-gradient(0deg,#000b,transparent 35%,transparent 80%,#0006),radial-gradient(ellipse at bottom left,#000c,transparent 48%);
+    background-image:
+      radial-gradient(
+        circle at var(--mx, -50px) var(--my, -50px),
+        transparent 8px,
+        #fff8 9px,
+        transparent 10px
+      ),
+      linear-gradient(0deg, #000b, transparent 35%, transparent 80%, #0006),
+      radial-gradient(ellipse at bottom left, #000c, transparent 48%);
   }
 }

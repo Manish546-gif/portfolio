@@ -13,17 +13,43 @@ export default function AnimatedPlus() {
 
     const tl = gsap.timeline({ repeat: -1, yoyo: false });
 
-    tl
-      .fromTo(
+    tl.fromTo(
+      wrapper,
+      { scale: 0, rotation: -90, opacity: 0 },
+      {
+        scale: 1,
+        rotation: 0,
+        opacity: 1,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      },
+    )
+      .to(
         wrapper,
-        { scale: 0, rotation: -90, opacity: 0 },
-        { scale: 1, rotation: 0, opacity: 1, duration: 0.7, ease: "back.out(1.7)" }
+        { rotation: 45, duration: 0.5, ease: "power2.inOut" },
+        "+=0.3",
       )
-      .to(wrapper, { rotation: 45, duration: 0.5, ease: "power2.inOut" }, "+=0.3")
-      .to(wrapper, { rotation: 90, duration: 0.5, ease: "power2.inOut" }, "+=0.2")
-      .to([hBar, vBar], { scaleX: 1.3, duration: 0.25, ease: "power1.out", stagger: 0.05 }, "-=0.1")
-      .to([hBar, vBar], { scaleX: 1, duration: 0.25, ease: "power1.in", stagger: 0.05 })
-      .to(wrapper, { rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.5)" }, "+=0.2")
+      .to(
+        wrapper,
+        { rotation: 90, duration: 0.5, ease: "power2.inOut" },
+        "+=0.2",
+      )
+      .to(
+        [hBar, vBar],
+        { scaleX: 1.3, duration: 0.25, ease: "power1.out", stagger: 0.05 },
+        "-=0.1",
+      )
+      .to([hBar, vBar], {
+        scaleX: 1,
+        duration: 0.25,
+        ease: "power1.in",
+        stagger: 0.05,
+      })
+      .to(
+        wrapper,
+        { rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.5)" },
+        "+=0.2",
+      )
       .to(wrapper, { scale: 1.2, duration: 0.2, ease: "power2.out" })
       .to(wrapper, { scale: 1, duration: 0.3, ease: "bounce.out" })
       .to(hBar, { scaleY: 0, duration: 0.3, ease: "power2.in" }, "+=0.3")

@@ -1,11 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 const SERVICES = [
-  { label: "MACHINE LEARNING",    size: "clamp(62px,10.8vw,140px)" },
-  { label: "LANGCHAIN & RAG",    size: "clamp(62px,10.8vw,140px)" },
-  { label: "FULL-STACK DEV", size: "clamp(62px,10.8vw,140px)"  },
-  { label: "SYSTEM DESIGN",     size: "clamp(62px,10.8vw,140px)" },
-
+  { label: "MACHINE LEARNING", size: "clamp(62px,10.8vw,140px)" },
+  { label: "LANGCHAIN & RAG", size: "clamp(62px,10.8vw,140px)" },
+  { label: "FULL-STACK DEV", size: "clamp(62px,10.8vw,140px)" },
+  { label: "SYSTEM DESIGN", size: "clamp(62px,10.8vw,140px)" },
 ];
 
 export default function WhatICanDo() {
@@ -86,75 +85,89 @@ export default function WhatICanDo() {
       }
     `;
     document.head.appendChild(s);
-    return () => { const el = document.getElementById("wicdo-anim-styles"); if (el) el.remove(); };
+    return () => {
+      const el = document.getElementById("wicdo-anim-styles");
+      if (el) el.remove();
+    };
   }, []);
 
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
-    
+
     // For mobile, trigger animations immediately
     if (isMobile) {
       const timer = setTimeout(() => {
-        const labelEl = sectionRef.current?.querySelector('.wicdo-label');
+        const labelEl = sectionRef.current?.querySelector(".wicdo-label");
         if (labelEl) {
-          labelEl.classList.add('wicdo-chars-go');
-          labelEl.querySelectorAll('span[style*="opacity"]').forEach(el => {
-            el.classList.add('wicdo-fade', 'go');
+          labelEl.classList.add("wicdo-chars-go");
+          labelEl.querySelectorAll('span[style*="opacity"]').forEach((el) => {
+            el.classList.add("wicdo-fade", "go");
           });
         }
-        
-        const italicEls = sectionRef.current?.querySelectorAll('.wicdo-italic-clip');
-        italicEls?.forEach(el => el.classList.add('wicdo-italic-go'));
-        
-        const serviceWords = sectionRef.current?.querySelectorAll('.wicdo-word-rotate');
+
+        const italicEls =
+          sectionRef.current?.querySelectorAll(".wicdo-italic-clip");
+        italicEls?.forEach((el) => el.classList.add("wicdo-italic-go"));
+
+        const serviceWords =
+          sectionRef.current?.querySelectorAll(".wicdo-word-rotate");
         serviceWords?.forEach((el, index) => {
           setTimeout(() => {
-            el.classList.add('go');
+            el.classList.add("go");
           }, index * 100);
         });
-        
-        const fadeEls = sectionRef.current?.querySelectorAll('.wicdo-fade:not(.wicdo-ticker-text *)');
-        fadeEls?.forEach(el => {
-          if (!el.closest('.wicdo-ticker-text')) {
-            el.classList.add('go');
+
+        const fadeEls = sectionRef.current?.querySelectorAll(
+          ".wicdo-fade:not(.wicdo-ticker-text *)",
+        );
+        fadeEls?.forEach((el) => {
+          if (!el.closest(".wicdo-ticker-text")) {
+            el.classList.add("go");
           }
         });
       }, 50);
-      
+
       return () => clearTimeout(timer);
     }
-    
+
     // For desktop, use IntersectionObserver
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        const labelEl = sectionRef.current?.querySelector('.wicdo-label');
-        if (labelEl) {
-          labelEl.classList.add('wicdo-chars-go');
-          labelEl.querySelectorAll('span[style*="opacity"]').forEach(el => {
-            el.classList.add('wicdo-fade', 'go');
-          });
-        }
-        
-        const italicEls = sectionRef.current?.querySelectorAll('.wicdo-italic-clip');
-        italicEls?.forEach(el => el.classList.add('wicdo-italic-go'));
-        
-        const serviceWords = sectionRef.current?.querySelectorAll('.wicdo-word-rotate');
-        serviceWords?.forEach((el, index) => {
-          setTimeout(() => {
-            el.classList.add('go');
-          }, index * 250);
-        });
-        
-        const fadeEls = sectionRef.current?.querySelectorAll('.wicdo-fade:not(.wicdo-ticker-text *)');
-        fadeEls?.forEach(el => {
-          if (!el.closest('.wicdo-ticker-text')) {
-            el.classList.add('go');
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          const labelEl = sectionRef.current?.querySelector(".wicdo-label");
+          if (labelEl) {
+            labelEl.classList.add("wicdo-chars-go");
+            labelEl.querySelectorAll('span[style*="opacity"]').forEach((el) => {
+              el.classList.add("wicdo-fade", "go");
+            });
           }
-        });
-        
-        observer.unobserve(sectionRef.current);
-      }
-    }, { threshold: 0.1 });
+
+          const italicEls =
+            sectionRef.current?.querySelectorAll(".wicdo-italic-clip");
+          italicEls?.forEach((el) => el.classList.add("wicdo-italic-go"));
+
+          const serviceWords =
+            sectionRef.current?.querySelectorAll(".wicdo-word-rotate");
+          serviceWords?.forEach((el, index) => {
+            setTimeout(() => {
+              el.classList.add("go");
+            }, index * 250);
+          });
+
+          const fadeEls = sectionRef.current?.querySelectorAll(
+            ".wicdo-fade:not(.wicdo-ticker-text *)",
+          );
+          fadeEls?.forEach((el) => {
+            if (!el.closest(".wicdo-ticker-text")) {
+              el.classList.add("go");
+            }
+          });
+
+          observer.unobserve(sectionRef.current);
+        }
+      },
+      { threshold: 0.1 },
+    );
 
     const timer = setTimeout(() => {
       if (sectionRef.current) observer.observe(sectionRef.current);
@@ -261,31 +274,47 @@ export default function WhatICanDo() {
       >
         {/* TOP LABEL */}
         <div
-          className={`wicdo-label flex items-center justify-center gap-2 md:gap-4 z-20 relative ${window.innerWidth < 768 ? 'pt-6 pb-4 px-4' : 'pt-11 pb-5'}`}
+          className={`wicdo-label flex items-center justify-center gap-2 md:gap-4 z-20 relative ${window.innerWidth < 768 ? "pt-6 pb-4 px-4" : "pt-11 pb-5"}`}
           ref={titleRef}
         >
-          <span className="wicdo-fade" style={{ opacity: 0.3 }}>◀</span>
-          {'WHAT I CAN DO FOR YOU'.split('').map((char, i) => (
-            <span key={i} className="wicdo-char spacing-none" style={{ '--ci': i }}>
+          <span className="wicdo-fade" style={{ opacity: 0.3 }}>
+            ◀
+          </span>
+          {"WHAT I CAN DO FOR YOU".split("").map((char, i) => (
+            <span
+              key={i}
+              className="wicdo-char spacing-none"
+              style={{ "--ci": i }}
+            >
               {char}
             </span>
           ))}
-          <span className="wicdo-fade" style={{ opacity: 0.3 }}>▶</span>
+          <span className="wicdo-fade" style={{ opacity: 0.3 }}>
+            ▶
+          </span>
         </div>
 
         {/* MAIN WORDS AREA */}
-        <div className={`relative z-20 ${window.innerWidth < 768 ? 'px-[1vw] py-8' : 'px-[4vw]'}`}>
-
-          <div className="wicdo-italic wicdo-italic-left wicdo-italic-clip">Services</div>
-          <div className="wicdo-italic wicdo-italic-right wicdo-italic-clip">Provided</div>
+        <div
+          className={`relative z-20 ${window.innerWidth < 768 ? "px-[1vw] py-8" : "px-[4vw]"}`}
+        >
+          <div className="wicdo-italic wicdo-italic-left wicdo-italic-clip">
+            Services
+          </div>
+          <div className="wicdo-italic wicdo-italic-right wicdo-italic-clip">
+            Provided
+          </div>
 
           {SERVICES.map((svc, i) => (
             <div
               key={svc.label}
-              className={`relative text-center ${window.innerWidth < 768 ? '-mb-[0.02em]' : '-mb-[0.05em]'}`}
+              className={`relative text-center ${window.innerWidth < 768 ? "-mb-[0.02em]" : "-mb-[0.05em]"}`}
             >
               <div className="overflow-hidden block leading-none">
-                <div className="wicdo-word wicdo-word-rotate" style={{ fontSize: svc.size }}>
+                <div
+                  className="wicdo-word wicdo-word-rotate"
+                  style={{ fontSize: svc.size }}
+                >
                   {svc.label}
                 </div>
               </div>
@@ -295,10 +324,19 @@ export default function WhatICanDo() {
 
         {/* TICKER — scrolling marquee */}
         <div
-          className={`border-t border-[rgba(26,10,20,0.1)] overflow-hidden flex items-center relative z-20 ${window.innerWidth < 768 ? 'h-8 mt-5 px-4' : 'h-[38px] mt-8'}`}
+          className={`border-t border-[rgba(26,10,20,0.1)] overflow-hidden flex items-center relative z-20 ${window.innerWidth < 768 ? "h-8 mt-5 px-4" : "h-[38px] mt-8"}`}
         >
-          <span className="wicdo-ticker-text pl-10" style={{ fontSize: window.innerWidth < 768 ? "9px" : "11px" }}>
-            I BUILD LANGCHAIN AGENTS & RAG PIPELINES ✳ BUILDING ML MODELS LIKE LINEAR REGRESSION & NLP ✳ CRAFTING FULL-STACK APPS WITH MODERN TECH ✳ I BUILD LANGCHAIN AGENTS & RAG PIPELINES ✳ BUILDING ML MODELS LIKE LINEAR REGRESSION & NLP ✳ CRAFTING FULL-STACK APPS WITH MODERN TECH ✳ I BUILD LANGCHAIN AGENTS & RAG PIPELINES ✳ BUILDING ML MODELS LIKE LINEAR REGRESSION & NLP ✳ CRAFTING FULL-STACK APPS WITH MODERN TECH ✳
+          <span
+            className="wicdo-ticker-text pl-10"
+            style={{ fontSize: window.innerWidth < 768 ? "9px" : "11px" }}
+          >
+            I BUILD LANGCHAIN AGENTS & RAG PIPELINES ✳ BUILDING ML MODELS LIKE
+            LINEAR REGRESSION & NLP ✳ CRAFTING FULL-STACK APPS WITH MODERN TECH
+            ✳ I BUILD LANGCHAIN AGENTS & RAG PIPELINES ✳ BUILDING ML MODELS LIKE
+            LINEAR REGRESSION & NLP ✳ CRAFTING FULL-STACK APPS WITH MODERN TECH
+            ✳ I BUILD LANGCHAIN AGENTS & RAG PIPELINES ✳ BUILDING ML MODELS LIKE
+            LINEAR REGRESSION & NLP ✳ CRAFTING FULL-STACK APPS WITH MODERN TECH
+            ✳
           </span>
         </div>
       </section>

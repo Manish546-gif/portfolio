@@ -1,221 +1,450 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Manish Kumar — MERN Developer &amp; Creative Technologist</title>
-  <meta name="description" content="Manish Kumar builds full-stack applications, AI agents and tools for motion designers in Jaipur, India.">
-  <meta property="og:title" content="Manish Kumar — MERN Developer &amp; Creative Technologist">
-  <meta property="og:description" content="Explore Manish Kumar’s work in web development, on-device AI and Adobe extensions.">
-  <meta property="og:url" content="__SITE__/">
-  <meta property="og:image" content="__SITE__/share.png">
-  <meta property="og:image:alt" content="Manish Kumar, MERN developer in Jaipur, India">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="./src/story/icon.svg">
-  <link rel="stylesheet" href="./src/story/styles.css">
-  <link rel="stylesheet" href="./src/story/film.css">
-  <script type="module" src="./src/story/main.js"></script>
-</head>
-<body>
-  <canvas aria-hidden="true"></canvas>
-  <dialog id="entry" aria-label="Enter portfolio">
-    <div class="entry">
-      <div id="loading" role="status">Tracing the signal <span>000</span></div>
-      <div id="choices" hidden>
-        <p>Best with headphones</p>
-        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <button id="listen">Enter with sound</button>
-        <button id="muted">Enter muted</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Manish Kumar — MERN Developer &amp; Creative Technologist</title>
+    <meta
+      name="description"
+      content="Manish Kumar builds full-stack applications, AI agents and tools for motion designers in Jaipur, India."
+    />
+    <meta
+      property="og:title"
+      content="Manish Kumar — MERN Developer &amp; Creative Technologist"
+    />
+    <meta
+      property="og:description"
+      content="Explore Manish Kumar’s work in web development, on-device AI and Adobe extensions."
+    />
+    <meta property="og:url" content="__SITE__/" />
+    <meta property="og:image" content="__SITE__/share.png" />
+    <meta
+      property="og:image:alt"
+      content="Manish Kumar, MERN developer in Jaipur, India"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="./src/story/icon.svg" />
+    <link rel="stylesheet" href="./src/story/styles.css" />
+    <link rel="stylesheet" href="./src/story/film.css" />
+    <script type="module" src="./src/story/main.js"></script>
+  </head>
+  <body>
+    <canvas aria-hidden="true"></canvas>
+    <dialog id="entry" aria-label="Enter portfolio">
+      <div class="entry">
+        <div id="loading" role="status">
+          Tracing the signal <span>000</span>
+        </div>
+        <div id="choices" hidden>
+          <p>Best with headphones</p>
+          <div class="wave" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <button id="listen">Enter with sound</button>
+          <button id="muted">Enter muted</button>
+        </div>
       </div>
-    </div>
-  </dialog>
-  <header>
-    <a class="brand" href="#intro"><img src="./src/story/icon.svg" width="32" height="32" alt="">Manish Kumar</a>
-    <button class="count" aria-controls="chapters" aria-expanded="false" aria-label="Chapter index"><b>01</b> <span>/ &nbsp;06</span></button>
-    <div class="tools">
-      <button id="clock" aria-label="Preview time of day" aria-controls="time-panel" aria-expanded="false">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
-        <time></time>
+    </dialog>
+    <header>
+      <a class="brand" href="#intro"
+        ><img src="./src/story/icon.svg" width="32" height="32" alt="" />Manish
+        Kumar</a
+      >
+      <button
+        class="count"
+        aria-controls="chapters"
+        aria-expanded="false"
+        aria-label="Chapter index"
+      >
+        <b>01</b> <span>/ &nbsp;06</span>
       </button>
-      <button id="mix" aria-controls="player" aria-expanded="false" aria-label="Open music player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span>Victory Lap Five</span></button>
-      <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Sound <span>off</span></button>
-    </div>
-    <div id="time-panel" role="group" aria-label="Time of day" hidden>
-      <div class="time-row"><label for="hour">Local time</label><output for="hour"></output></div>
-      <input type="range" id="hour" min="0" max="1439" step="1" aria-label="Preview time in minutes">
-      <div class="presets">
-        <button data-minute="375">Dawn</button><button data-minute="720">Noon</button>
-        <button data-minute="1065">Dusk</button><button data-minute="1350">Night</button>
+      <div class="tools">
+        <button
+          id="clock"
+          aria-label="Preview time of day"
+          aria-controls="time-panel"
+          aria-expanded="false"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+          <time></time>
+        </button>
+        <button
+          id="mix"
+          aria-controls="player"
+          aria-expanded="false"
+          aria-label="Open music player"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M3 15v-3a9 9 0 0 1 18 0v3" />
+            <rect x="3" y="12" width="5" height="9" rx="2" />
+            <rect x="16" y="12" width="5" height="9" rx="2" /></svg
+          ><span>Victory Lap Five</span>
+        </button>
+        <button id="sound" aria-pressed="false">
+          <span class="wave" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i
+          ></span>
+          Sound <span>off</span>
+        </button>
       </div>
-      <div class="time-row"><button id="live">Use local time</button><button id="done">Done</button></div>
-    </div>
-  </header>
-  <aside id="player" hidden aria-label="Signal soundtrack">
-    <div class="deck-top">
-      <strong><svg viewBox="0 0 28 20" width="26" height="18" aria-hidden="true"><path d="M2 8v4m4-9v14m4-12v10m4-14v18m4-14v10m4-12v14m4-9v4"/></svg>Signal Radio</strong>
-      <span id="layer">Surface</span><button id="fold" aria-label="Collapse player">×</button>
-    </div>
-    <div class="track-grid">
-      <div class="cover" aria-hidden="true"><div class="disc"><img id="record-label" alt=""></div></div>
-      <div class="now"><small id="track-no"></small><strong id="now-title"></strong><span id="now-artist"></span>
-        <svg id="levels" viewBox="0 0 144 22" aria-hidden="true"><path/></svg>
-      </div>
-    </div>
-    <div class="timeline"><span>0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Seek in current track"><span>–:––</span></div>
-    <div class="transport">
-      <button id="follow" aria-pressed="true" aria-label="Follow scroll" title="Follow scroll">Auto</button>
-      <button id="prev-song" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zm14 0L8 12l11 7z"/></svg></button>
-      <button id="play-song" aria-label="Play music"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
-      <button id="next-song" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button>
-      <button id="list-songs" aria-label="Show track list" aria-expanded="false" aria-controls="queue"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z"/></svg></button>
-    </div>
-    <div class="gain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zm12 0q3 3 0 6m3-9q6 6 0 12"/></svg><input id="volume" type="range" aria-label="Music volume" min="0" max="100" value="45"><output for="volume">45%</output></div>
-    <div id="queue" data-lenis-prevent hidden></div>
-    <output id="player-error" aria-live="polite"></output>
-  </aside>
-  <nav id="chapters" aria-label="Chapters">
-    <ol>
-      <li><a href="#intro" aria-current="step">Introduction</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#work">Selected work</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ol>
-  </nav>
-  <main>
-    <section id="intro" aria-labelledby="title">
-      <div class="panel">
-        <div class="copy">
-          <h1 id="title" tabindex="-1">Manish Kumar — MERN stack developer<span>.</span></h1>
-          <p>I build browser agents, online stores and tools for motion designers in Jaipur, India.</p>
+      <div id="time-panel" role="group" aria-label="Time of day" hidden>
+        <div class="time-row">
+          <label for="hour">Local time</label><output for="hour"></output>
         </div>
-        <nav class="links" aria-label="Connect">
-          <a href="https://github.com/Manish546-gif">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/manish-kumar-765745317/">LinkedIn ↗</a>
-          <a href="mailto:manishkumar925657@gmail.com">Get in touch ↗</a>
-        </nav>
+        <input
+          type="range"
+          id="hour"
+          min="0"
+          max="1439"
+          step="1"
+          aria-label="Preview time in minutes"
+        />
+        <div class="presets">
+          <button data-minute="375">Dawn</button
+          ><button data-minute="720">Noon</button>
+          <button data-minute="1065">Dusk</button
+          ><button data-minute="1350">Night</button>
+        </div>
+        <div class="time-row">
+          <button id="live">Use local time</button
+          ><button id="done">Done</button>
+        </div>
       </div>
-    </section>
-    <section id="about" aria-labelledby="story">
-      <div class="panel">
-        <div class="copy">
-          <div class="label">02 <span>About</span></div>
-          <h2 id="story" tabindex="-1">I started coding<br>in 2024<span>.</span></h2>
-          <p>I study computer science at SKIT, Jaipur, graduating in 2028. As a MERN intern at GITInfosys, I connected React interfaces to Node.js APIs and MongoDB.</p>
-          <div class="terminal-controls">
-            <button id="play-key" hidden>Run ↵</button>
-            <button id="help-key" hidden>Commands</button>
-            <output id="terminal-output" aria-live="polite" hidden></output>
+    </header>
+    <aside id="player" hidden aria-label="Signal soundtrack">
+      <div class="deck-top">
+        <strong
+          ><svg viewBox="0 0 28 20" width="26" height="18" aria-hidden="true">
+            <path
+              d="M2 8v4m4-9v14m4-12v10m4-14v18m4-14v10m4-12v14m4-9v4"
+            /></svg
+          >Signal Radio</strong
+        >
+        <span id="layer">Surface</span
+        ><button id="fold" aria-label="Collapse player">×</button>
+      </div>
+      <div class="track-grid">
+        <div class="cover" aria-hidden="true">
+          <div class="disc"><img id="record-label" alt="" /></div>
+        </div>
+        <div class="now">
+          <small id="track-no"></small><strong id="now-title"></strong
+          ><span id="now-artist"></span>
+          <svg id="levels" viewBox="0 0 144 22" aria-hidden="true">
+            <path />
+          </svg>
+        </div>
+      </div>
+      <div class="timeline">
+        <span>0:00</span
+        ><input
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+          aria-label="Seek in current track"
+        /><span>–:––</span>
+      </div>
+      <div class="transport">
+        <button
+          id="follow"
+          aria-pressed="true"
+          aria-label="Follow scroll"
+          title="Follow scroll"
+        >
+          Auto
+        </button>
+        <button id="prev-song" aria-label="Previous track">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 5h2v14H5zm14 0L8 12l11 7z" />
+          </svg>
+        </button>
+        <button id="play-song" aria-label="Play music">
+          <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
+        </button>
+        <button id="next-song" aria-label="Next track">
+          <svg viewBox="0 0 24 24">
+            <path d="M17 5h2v14h-2zM5 5l11 7-11 7z" />
+          </svg>
+        </button>
+        <button
+          id="list-songs"
+          aria-label="Show track list"
+          aria-expanded="false"
+          aria-controls="queue"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z" />
+          </svg>
+        </button>
+      </div>
+      <div class="gain">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3zm12 0q3 3 0 6m3-9q6 6 0 12" /></svg
+        ><input
+          id="volume"
+          type="range"
+          aria-label="Music volume"
+          min="0"
+          max="100"
+          value="45"
+        /><output for="volume">45%</output>
+      </div>
+      <div id="queue" data-lenis-prevent hidden></div>
+      <output id="player-error" aria-live="polite"></output>
+    </aside>
+    <nav id="chapters" aria-label="Chapters">
+      <ol>
+        <li><a href="#intro" aria-current="step">Introduction</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Selected work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+    <main>
+      <section id="intro" aria-labelledby="title">
+        <div class="panel">
+          <div class="copy">
+            <h1 id="title" tabindex="-1">
+              Manish Kumar — MERN stack developer<span>.</span>
+            </h1>
+            <p>
+              I build browser agents, online stores and tools for motion
+              designers in Jaipur, India.
+            </p>
           </div>
-          <div id="commands" hidden aria-label="Terminal commands">
-            <button>Skills</button><button>Projects</button><button>Resume</button><button>Contact</button><button>Orbit</button>
+          <nav class="links" aria-label="Connect">
+            <a href="https://github.com/Manish546-gif">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/manish-kumar-765745317/"
+              >LinkedIn ↗</a
+            >
+            <a href="mailto:manishkumar925657@gmail.com">Get in touch ↗</a>
+          </nav>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="story">
+        <div class="panel">
+          <div class="copy">
+            <div class="label">02 <span>About</span></div>
+            <h2 id="story" tabindex="-1">
+              I started coding<br />in 2024<span>.</span>
+            </h2>
+            <p>
+              I study computer science at SKIT, Jaipur, graduating in 2028. As a
+              MERN intern at GITInfosys, I connected React interfaces to Node.js
+              APIs and MongoDB.
+            </p>
+            <div class="terminal-controls">
+              <button id="play-key" hidden>Run ↵</button>
+              <button id="help-key" hidden>Commands</button>
+              <output id="terminal-output" aria-live="polite" hidden></output>
+            </div>
+            <div id="commands" hidden aria-label="Terminal commands">
+              <button>Skills</button><button>Projects</button
+              ><button>Resume</button><button>Contact</button
+              ><button>Orbit</button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-    <section id="skills" aria-labelledby="tools">
-      <div class="panel">
-        <div class="copy">
-          <div class="label">03 <span>Skills</span></div>
-          <h2 id="tools" tabindex="-1">From browser to backend<span>.</span></h2>
-          <dl class="skills">
-            <div><dt>Frontend</dt><dd>React · Three.js · Tailwind CSS</dd></div>
-            <div><dt>Backend</dt><dd>Node.js · Express · MongoDB · Redis</dd></div>
-            <div><dt>AI &amp; plugins</dt><dd>ONNX Runtime Web · Adobe CEP</dd></div>
-            <div><dt>Open source</dt><dd><a href="https://github.com/software-mansion/typegpu">TypeGPU contributor ↗</a></dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-    <section id="work" aria-labelledby="projects">
-      <div class="panel">
-        <div class="gallery">
-          <div class="label">04 <span>Portfolio</span></div>
-          <h2 id="projects" tabindex="-1">Selected work<span>.</span></h2>
-          <div class="cards"></div>
-          <div class="switcher">
-            <button id="previous" aria-label="Previous project">←</button>
-            <span id="slide" aria-live="polite">01 / 03</span>
-            <button id="next" aria-label="Following project">→</button>
+      </section>
+      <section id="skills" aria-labelledby="tools">
+        <div class="panel">
+          <div class="copy">
+            <div class="label">03 <span>Skills</span></div>
+            <h2 id="tools" tabindex="-1">
+              From browser to backend<span>.</span>
+            </h2>
+            <dl class="skills">
+              <div>
+                <dt>Frontend</dt>
+                <dd>React · Three.js · Tailwind CSS</dd>
+              </div>
+              <div>
+                <dt>Backend</dt>
+                <dd>Node.js · Express · MongoDB · Redis</dd>
+              </div>
+              <div>
+                <dt>AI &amp; plugins</dt>
+                <dd>ONNX Runtime Web · Adobe CEP</dd>
+              </div>
+              <div>
+                <dt>Open source</dt>
+                <dd>
+                  <a href="https://github.com/software-mansion/typegpu"
+                    >TypeGPU contributor ↗</a
+                  >
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
-      </div>
-    </section>
-    <section id="process" aria-labelledby="steps">
-      <div class="panel">
-        <div class="copy">
-          <div class="label">05 <span>Process</span></div>
-          <h2 id="steps" tabindex="-1">How I ship<span>.</span></h2>
-          <dl class="steps">
-            <div><dt>01 &nbsp; Define</dt><dd>Pick one user problem and a way to measure success.</dd></div>
-            <div><dt>02 &nbsp; Prototype</dt><dd>Test the hardest assumption with a working demo.</dd></div>
-            <div><dt>03 &nbsp; Build</dt><dd>Connect the data, model and interface. Test where they meet.</dd></div>
-            <div><dt>04 &nbsp; Launch</dt><dd>Deploy, watch for errors and improve from feedback.</dd></div>
-          </dl>
+      </section>
+      <section id="work" aria-labelledby="projects">
+        <div class="panel">
+          <div class="gallery">
+            <div class="label">04 <span>Portfolio</span></div>
+            <h2 id="projects" tabindex="-1">Selected work<span>.</span></h2>
+            <div class="cards"></div>
+            <div class="switcher">
+              <button id="previous" aria-label="Previous project">←</button>
+              <span id="slide" aria-live="polite">01 / 03</span>
+              <button id="next" aria-label="Following project">→</button>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-    <section id="contact" aria-labelledby="hello">
-      <div class="panel">
-        <div class="closing">
-          <div class="label">06 <span>Contact</span></div>
-          <h2 id="hello" tabindex="-1">Let’s build<br>something<span>.</span></h2>
-          <a class="email" href="mailto:manishkumar925657@gmail.com">manishkumar925657@gmail.com ↗</a>
-          <button id="write" aria-haspopup="dialog">Send a message ↗</button>
-          <footer>
-            <span>© 2026 Manish Kumar</span>
-            <nav class="links" aria-label="Profiles and resume">
-              <a href="https://github.com/Manish546-gif">GitHub ↗</a>
-              <a href="https://www.linkedin.com/in/manish-kumar-765745317/">LinkedIn ↗</a>
-              <a id="resume" download="Manish_Kumar.pdf">Resume &darr;</a>
-              <a href="https://x.com/manishkuma56415">X ↗</a>
-            </nav>
-          </footer>
+      </section>
+      <section id="process" aria-labelledby="steps">
+        <div class="panel">
+          <div class="copy">
+            <div class="label">05 <span>Process</span></div>
+            <h2 id="steps" tabindex="-1">How I ship<span>.</span></h2>
+            <dl class="steps">
+              <div>
+                <dt>01 &nbsp; Define</dt>
+                <dd>Pick one user problem and a way to measure success.</dd>
+              </div>
+              <div>
+                <dt>02 &nbsp; Prototype</dt>
+                <dd>Test the hardest assumption with a working demo.</dd>
+              </div>
+              <div>
+                <dt>03 &nbsp; Build</dt>
+                <dd>
+                  Connect the data, model and interface. Test where they meet.
+                </dd>
+              </div>
+              <div>
+                <dt>04 &nbsp; Launch</dt>
+                <dd>Deploy, watch for errors and improve from feedback.</dd>
+              </div>
+            </dl>
+          </div>
         </div>
+      </section>
+      <section id="contact" aria-labelledby="hello">
+        <div class="panel">
+          <div class="closing">
+            <div class="label">06 <span>Contact</span></div>
+            <h2 id="hello" tabindex="-1">
+              Let’s build<br />something<span>.</span>
+            </h2>
+            <a class="email" href="mailto:manishkumar925657@gmail.com"
+              >manishkumar925657@gmail.com ↗</a
+            >
+            <button id="write" aria-haspopup="dialog">Send a message ↗</button>
+            <footer>
+              <span>© 2026 Manish Kumar</span>
+              <nav class="links" aria-label="Profiles and resume">
+                <a href="https://github.com/Manish546-gif">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/manish-kumar-765745317/"
+                  >LinkedIn ↗</a
+                >
+                <a id="resume" download="Manish_Kumar.pdf">Resume &darr;</a>
+                <a href="https://x.com/manishkuma56415">X ↗</a>
+              </nav>
+            </footer>
+          </div>
+        </div>
+      </section>
+    </main>
+    <button id="scroll">Scroll</button>
+    <dialog
+      id="contact-form"
+      data-lenis-prevent
+      aria-labelledby="message-title"
+    >
+      <button class="close" aria-label="Close contact form">×</button>
+      <form>
+        <h2 id="message-title">Get in touch</h2>
+        <label
+          >Your name<input
+            name="name"
+            required
+            maxlength="80"
+            autocomplete="name"
+            autofocus
+        /></label>
+        <label
+          >Email<input
+            name="email"
+            type="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+        /></label>
+        <label
+          >Message<textarea
+            name="message"
+            required
+            rows="5"
+            maxlength="2500"
+          ></textarea>
+        </label>
+        <input name="website" tabindex="-1" hidden autocomplete="off" />
+        <button type="submit">Send message ↗</button>
+        <output role="status"></output>
+        <a hidden>Open email draft ↗</a>
+      </form>
+    </dialog>
+    <dialog id="project" data-lenis-prevent aria-labelledby="project-name">
+      <button class="close" aria-label="Close project" autofocus>×</button>
+      <div class="project-scroll">
+        <div class="project-hero">
+          <img alt="" />
+          <span class="project-badge"></span>
+        </div>
+        <article>
+          <h2 id="project-name"></h2>
+          <p class="project-lead"></p>
+          <div class="project-section-label">
+            Architecture &amp; Engineering
+          </div>
+          <ul class="highlights"></ul>
+          <div class="project-section-label">Tech Stack</div>
+          <div class="stack"></div>
+        </article>
       </div>
-    </section>
-  </main>
-  <button id="scroll">Scroll</button>
-  <dialog id="contact-form" data-lenis-prevent aria-labelledby="message-title">
-    <button class="close" aria-label="Close contact form">×</button>
-    <form>
-      <h2 id="message-title">Get in touch</h2>
-      <label>Your name<input name="name" required maxlength="80" autocomplete="name" autofocus></label>
-      <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-      <label>Message<textarea name="message" required rows="5" maxlength="2500"></textarea></label>
-      <input name="website" tabindex="-1" hidden autocomplete="off">
-      <button type="submit">Send message ↗</button>
-      <output role="status"></output>
-      <a hidden>Open email draft ↗</a>
-    </form>
-  </dialog>
-  <dialog id="project" data-lenis-prevent aria-labelledby="project-name">
-    <button class="close" aria-label="Close project" autofocus>×</button>
-    <div class="project-scroll">
-      <div class="project-hero">
-        <img alt="">
-        <span class="project-badge"></span>
+      <div class="project-footer">
+        <div class="project-nav">
+          <button
+            type="button"
+            class="project-prev"
+            aria-label="Previous project"
+          >
+            ←
+          </button>
+          <span class="project-index">01 / 03</span>
+          <button type="button" class="project-next" aria-label="Next project">
+            →
+          </button>
+        </div>
+        <a class="project-cta" target="_blank" rel="noopener noreferrer"
+          >Visit live site ↗</a
+        >
       </div>
-      <article>
-        <h2 id="project-name"></h2>
-        <p class="project-lead"></p>
-        <div class="project-section-label">Architecture &amp; Engineering</div>
-        <ul class="highlights"></ul>
-        <div class="project-section-label">Tech Stack</div>
-        <div class="stack"></div>
-      </article>
-    </div>
-    <div class="project-footer">
-      <div class="project-nav">
-        <button type="button" class="project-prev" aria-label="Previous project">←</button>
-        <span class="project-index">01 / 03</span>
-        <button type="button" class="project-next" aria-label="Next project">→</button>
-      </div>
-      <a class="project-cta" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
-    </div>
-  </dialog>
-</body>
+    </dialog>
+  </body>
 </html>

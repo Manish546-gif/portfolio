@@ -86,15 +86,25 @@ export default function Timeline() {
           transition={{ duration: 0.6 }}
           className="mb-10 md:mb-14"
         >
-          <div className="flex items-center gap-2.5 mb-5 text-[10px] tracking-[0.2em] uppercase text-white/30" style={{ fontFamily: "PPEditorialNew" }}>
+          <div
+            className="flex items-center gap-2.5 mb-5 text-[10px] tracking-[0.2em] uppercase text-white/30"
+            style={{ fontFamily: "PPEditorialNew" }}
+          >
             <div className="w-5 h-px bg-white/20" />
             Journey
           </div>
-          <h2 className="text-[clamp(36px,6vw,72px)] leading-[0.9] font-bold text-white" style={{ fontFamily: "Compacta" }}>
+          <h2
+            className="text-[clamp(36px,6vw,72px)] leading-[0.9] font-bold text-white"
+            style={{ fontFamily: "Compacta" }}
+          >
             THE PATH SO FAR
           </h2>
-          <p className="mt-3 text-sm text-white/30 max-w-md" style={{ fontFamily: "PPEditorialNew" }}>
-            Scroll horizontally to explore my journey from first code to building intelligent systems.
+          <p
+            className="mt-3 text-sm text-white/30 max-w-md"
+            style={{ fontFamily: "PPEditorialNew" }}
+          >
+            Scroll horizontally to explore my journey from first code to
+            building intelligent systems.
           </p>
         </motion.div>
 
@@ -108,7 +118,11 @@ export default function Timeline() {
         >
           <span>Scroll</span>
           <svg width="24" height="8" viewBox="0 0 24 8" fill="none">
-            <path d="M0 4h20m0 0l-4-4m4 4l-4 4" stroke="currentColor" strokeWidth="1" />
+            <path
+              d="M0 4h20m0 0l-4-4m4 4l-4 4"
+              stroke="currentColor"
+              strokeWidth="1"
+            />
           </svg>
         </motion.div>
       </div>
@@ -117,9 +131,16 @@ export default function Timeline() {
       <div
         ref={scrollRef}
         className="overflow-x-auto overflow-y-hidden scrollbar-hide"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" }}
+        style={{
+          scrollbarWidth: "none",
+          msOverflowStyle: "none",
+          WebkitOverflowScrolling: "touch",
+        }}
       >
-        <div className="flex gap-6 md:gap-8 px-4 md:px-12 pb-4" style={{ width: "max-content" }}>
+        <div
+          className="flex gap-6 md:gap-8 px-4 md:px-12 pb-4"
+          style={{ width: "max-content" }}
+        >
           {TIMELINE_DATA.map((item, i) => (
             <motion.div
               key={item.year}
@@ -132,34 +153,53 @@ export default function Timeline() {
               {/* Card */}
               <div className="relative h-full border border-white/10 bg-white/[0.03] p-6 md:p-8 transition-all duration-300 group-hover:border-white/20 group-hover:bg-white/[0.06]">
                 {/* Top accent */}
-                <div className="absolute top-0 left-0 w-full h-[2px] opacity-0 group-hover:opacity-100 transition-opacity" style={{ background: item.color }} />
+                <div
+                  className="absolute top-0 left-0 w-full h-[2px] opacity-0 group-hover:opacity-100 transition-opacity"
+                  style={{ background: item.color }}
+                />
 
                 {/* Year */}
-                <div className="text-[clamp(48px,6vw,64px)] leading-none font-bold text-white/[0.06] mb-4" style={{ fontFamily: "Compacta" }}>
+                <div
+                  className="text-[clamp(48px,6vw,64px)] leading-none font-bold text-white/[0.06] mb-4"
+                  style={{ fontFamily: "Compacta" }}
+                >
                   {item.year}
                 </div>
 
                 {/* Icon */}
                 <div
                   className="w-10 h-10 rounded-sm flex items-center justify-center mb-4 text-sm font-bold"
-                  style={{ background: `${item.color}15`, color: item.color, fontFamily: "Compacta" }}
+                  style={{
+                    background: `${item.color}15`,
+                    color: item.color,
+                    fontFamily: "Compacta",
+                  }}
                 >
                   {item.icon}
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg text-white mb-2" style={{ fontFamily: "Compacta" }}>
+                <h3
+                  className="text-lg text-white mb-2"
+                  style={{ fontFamily: "Compacta" }}
+                >
                   {item.title}
                 </h3>
 
                 {/* Desc */}
-                <p className="text-[13px] leading-relaxed text-white/40" style={{ fontFamily: "PPEditorialNew" }}>
+                <p
+                  className="text-[13px] leading-relaxed text-white/40"
+                  style={{ fontFamily: "PPEditorialNew" }}
+                >
                   {item.desc}
                 </p>
 
                 {/* Bottom line */}
                 <div className="mt-6 flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full" style={{ background: item.color }} />
+                  <div
+                    className="w-2 h-2 rounded-full"
+                    style={{ background: item.color }}
+                  />
                   <div className="flex-1 h-px bg-white/10" />
                 </div>
               </div>
