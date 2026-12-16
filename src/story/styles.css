@@ -813,7 +813,8 @@ footer {
   }
 
   .brand img {
-    width: 25px;
+    width: 26px;
+    height: 26px;
   }
 
   #sound {
@@ -1072,7 +1073,7 @@ body.returning :is(main,header,#chapters,#scroll,#player) {
     grid-area: 1 / 1 / 2 / -1;
     justify-content: space-between;
   }
-  .closing footer nav a { padding-inline: 0; }
+  .closing footer nav a { padding-inline: clamp(4px, 2vw, 12px); }
   #return-home { gap: 6px; font-size: 14px; }
   #return-home svg { width: clamp(48px,16vw,70px); }
   #return-home small { font-size: 9px; }

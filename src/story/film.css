@@ -396,33 +396,6 @@ body::after {
     padding: 12px;
   }
 }
-.brand img {
-  display: none;
-}
-.brand::before {
-  content: "";
-  display: block;
-  width: 32px;
-  aspect-ratio: 1;
-  background: var(--accent);
-  mask: url("./icon.svg") center/contain no-repeat;
-}
-.brand {
-  position: relative;
-}
-.brand::after {
-  content: "MK";
-  position: absolute;
-  top: 50%;
-  left: 5px;
-  transform: translateY(-50%);
-  color: #08090b;
-  letter-spacing: -1.8px;
-  font:
-    800 14px "Manrope Variable",
-    sans-serif;
-  letter-spacing: -1px;
-}
 #time-panel {
   z-index: 6;
 }
@@ -434,15 +407,6 @@ li a[aria-current]::before {
 body:not(.rendering)::before {
   background-color: var(--sky);
   background-blend-mode: luminosity;
-}
-@media (max-width: 940px) {
-  .brand::before {
-    width: 26px;
-  }
-  .brand::after {
-    font-size: 12px;
-    left: 4px;
-  }
 }
 @media (max-width: 410px) {
   #sound {
