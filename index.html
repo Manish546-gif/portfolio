@@ -194,13 +194,28 @@
   </dialog>
   <dialog id="project" data-lenis-prevent aria-labelledby="project-name">
     <button class="close" aria-label="Close project" autofocus>×</button>
-    <img alt="">
-    <article>
-      <h2 id="project-name"></h2>
-      <p></p>
-      <div class="stack"></div>
-      <a target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
-    </article>
+    <div class="project-scroll">
+      <div class="project-hero">
+        <img alt="">
+        <span class="project-badge"></span>
+      </div>
+      <article>
+        <h2 id="project-name"></h2>
+        <p class="project-lead"></p>
+        <div class="project-section-label">Architecture &amp; Engineering</div>
+        <ul class="highlights"></ul>
+        <div class="project-section-label">Tech Stack</div>
+        <div class="stack"></div>
+      </article>
+    </div>
+    <div class="project-footer">
+      <div class="project-nav">
+        <button type="button" class="project-prev" aria-label="Previous project">←</button>
+        <span class="project-index">01 / 03</span>
+        <button type="button" class="project-next" aria-label="Next project">→</button>
+      </div>
+      <a class="project-cta" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+    </div>
   </dialog>
 </body>
 </html>
