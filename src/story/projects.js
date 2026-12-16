@@ -1,5 +1,5 @@
 import earth from '../assets/oneearth.webp'
-import aman from '../assets/aman.svg'
+import aman from '../assets/amanfx.png'
 import shield from '../assets/shield.svg'
 import resume from '../assets/Manish_Kumar.pdf?url'
 
