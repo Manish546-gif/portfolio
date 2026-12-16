@@ -1,32 +1,20 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  build: {
-    chunkSizeWarningLimit: 750,
-    target: 'esnext',
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('framer-motion') || id.includes('react-router-dom')) {
-              return 'vendor'
-            }
-            if (id.includes('gsap') || id.includes('lenis')) {
-              return 'animations'
-            }
-            if (id.includes('three')) {
-              return 'three'
-            }
-          }
-        },
-      },
+  base: './',
+  publicDir: false,
+  plugins:[{
+    name:'share-preview',
+    transformIndexHtml(html){
+      const site=new URL(process.env.SITE_URL || 'https://manishkumr.vercel.app/')
+      return html.replaceAll('__SITE__',site.href.replace(/\/$/,''))
     },
-  },
-  optimizeDeps: {
-    include: ['react', 'react-dom', 'gsap', 'lenis', 'framer-motion'],
-  },
+    generateBundle(){
+      this.emitFile({type:'asset',fileName:'share.png',source:readFileSync('src/assets/share.png')})
+    }
+  }],
+  build:{rolldownOptions:{output:{codeSplitting:{groups:[
+    {name:'three-core',test:/three[\\/]build[\\/]three.core/}
+  ]}}}},
 })

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><radialGradient id="sky" cx=".8" cy=".42" r=".74"><stop stop-color="#ff5535" stop-opacity=".32"/><stop offset="1" stop-color="#ff5535" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#ff5535"/><stop offset="1" stop-color="#ff5535" stop-opacity=".17"/></linearGradient></defs>
+<rect width="1200" height="650" fill="#07090f"/><rect width="1200" height="650" fill="url(#sky)"/>
+<g fill="none" stroke="url(#edge)" stroke-width="2.2" transform="translate(892 300) rotate(-27)">
+<ellipse rx="180" ry="237" transform="rotate(0) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(2.4) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(4.8) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(7.199999999999999) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(9.6) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(12) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(14.399999999999999) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(16.8) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(19.2) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(21.599999999999998) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(24) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(26.4) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(28.799999999999997) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(31.2) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(33.6) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(36) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(38.4) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(40.8) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(43.199999999999996) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(45.6) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(48) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(50.4) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(52.8) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(55.199999999999996) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(57.599999999999994) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(60) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(62.4) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(64.8) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(67.2) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(69.6) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(72) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(74.39999999999999) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(76.8) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(79.2) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(81.6) translate(18 0)" />
+<ellipse rx="180" ry="237" transform="rotate(84) translate(18 0)" /></g>
+<g font-family="Arial" fill="#ffffff"><text x="74" y="90" font-weight="bold" font-size="23" letter-spacing="4" fill="#ff5535">MK   /   PORTFOLIO</text>
+<text x="66" y="317" font-weight="bold" font-size="88" letter-spacing="-5">Manish Kumar</text>
+<text x="74" y="376" font-size="28">MERN developer   /   Creative tools</text><text x="74" y="552" font-size="20" fill="#ff5535" letter-spacing="2">JAIPUR   /   INDIA</text></g></svg>

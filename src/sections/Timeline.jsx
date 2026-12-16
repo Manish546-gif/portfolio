@@ -3,35 +3,35 @@ import { motion, useInView } from "framer-motion";
 
 const TIMELINE_DATA = [
   {
-    year: "2020",
+    year: "2024",
     title: "Started Coding",
     desc: "First line of code in C++. Fell in love with problem-solving and logic.",
     icon: ">_",
     color: "#22c55e",
   },
   {
-    year: "2021",
+    year: "",
     title: "First Software Projects",
     desc: "Explored programming fundamentals and began building software.",
     icon: "{}",
     color: "#3b82f6",
   },
   {
-    year: "2022",
+    year: "",
     title: "Web Development",
     desc: "React, Node.js, databases. Built full-stack apps from scratch.",
     icon: "<>",
     color: "#eab308",
   },
   {
-    year: "2023",
+    year: "",
     title: "Machine Learning",
     desc: "PyTorch, scikit-learn. Built models for prediction, classification, NLP.",
     icon: "ML",
     color: "#8b5cf6",
   },
   {
-    year: "2024",
+    year: "",
     title: "LangChain & RAG",
     desc: "Building AI agents, RAG pipelines, and LLM-powered applications.",
     icon: "AI",

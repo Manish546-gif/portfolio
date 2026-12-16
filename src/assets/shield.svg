@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610">
+<defs><radialGradient id="sky" cx=".8" cy=".42" r=".74"><stop stop-color="#54f3cd" stop-opacity=".32"/><stop offset="1" stop-color="#54f3cd" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#54f3cd"/><stop offset="1" stop-color="#54f3cd" stop-opacity=".17"/></linearGradient></defs>
+<rect width="1200" height="650" fill="#07090f"/><rect width="1200" height="650" fill="url(#sky)"/>
+<g fill="none" stroke="url(#edge)" stroke-width="2.2" transform="translate(892 300) rotate(0)">
+<path transform="scale(1)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.977)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.954)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.931)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.908)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.885)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.862)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.839)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.8160000000000001)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.793)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.77)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.747)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.724)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.7010000000000001)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.6779999999999999)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.655)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.632)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.609)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.5860000000000001)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.563)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.54)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.517)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.494)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.471)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.44799999999999995)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.42500000000000004)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.402)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.379)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.356)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.33299999999999996)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.31000000000000005)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.28700000000000003)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.264)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.241)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.21799999999999997)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/>
+<path transform="scale(0.19500000000000006)" d="M0 -210 Q92 -144 188 -150 V-28 Q180 126 0 224 Q-180 126 -188 -28 V-150 Q-92 -144 0 -210Z"/></g>
+<g font-family="Arial" fill="#ffffff"><text x="74" y="90" font-weight="bold" font-size="23" letter-spacing="4" fill="#54f3cd">02   /   PRIVACY</text>
+<text x="66" y="317" font-weight="bold" font-size="88" letter-spacing="-5">Shield Agent</text>
+<text x="74" y="376" font-size="28">On-device privacy for browser automation</text><text x="74" y="552" font-size="20" fill="#54f3cd" letter-spacing="2">CHROME   +   ONNX</text></g></svg>

@@ -1,0 +1,146 @@
+/* The reduced-motion layout keeps a conventional document flow. */
+.switcher,.card small { display:none }
+@media (prefers-reduced-motion: no-preference) {
+  main { height: 2500svh; pointer-events:none }
+  section, section:last-child { position:fixed; inset:0; min-height:0; visibility:hidden }
+  section:first-child { visibility:visible }
+  .panel, #work .panel {
+    position:absolute; inset:0; min-height:0; align-items:flex-end;
+    flex-direction:row; justify-content:space-between;
+    padding:var(--edge); background:none;
+  }
+  .panel a, .panel button { pointer-events:auto }
+  h2 { font-size:clamp(37px,4.1vw,82px) }
+  .label { margin-bottom:16px }
+  .copy { width:min(42vw,680px) }
+  .copy p { max-width:41ch; font-size:clamp(14px,1.16vw,21px) }
+  .skills,.steps { margin-top:18px; font-size:clamp(13px,1vw,18px) }
+  dl div { padding-block:9px; border-color:#ffffff29 }
+  .gallery { width:100% }
+  .gallery h2 { font-size:clamp(16px,1.25vw,26px); font-weight:420; letter-spacing:-.025em; margin-bottom:8px }
+  .gallery .label { display:none }
+  .cards { display:block; margin:0 }
+  .card { display:block; font-size:clamp(32px,3.25vw,68px); border:none; padding:0 }
+  .card[hidden] { display:none }
+  .card small { display:inline-block; padding:10px 16px; border:1px solid #fff5; border-radius:26px; background:#08080988; margin-top:12px; font-size:13px; letter-spacing:0 }
+  .card:hover small { background:white; color:black }
+  .card span { margin:0; line-height:1.1 }
+  .card span::after { display:none }
+  .card div { position:fixed; width:min(84vw,79vh); height:auto; max-height:none; top:46%; left:50%; transform:translate(-50%,-50%); border:none }
+  .rendering .card div { opacity:0 }
+  .switcher { display:flex; position:absolute; right:var(--edge); bottom:var(--edge); gap:14px; align-items:center; font-size:12px; font-variant-numeric:tabular-nums }
+  .switcher button { width:44px; height:44px; border-radius:50%; background:#0c090999; border:1px solid #fff6; font-size:20px }
+  .switcher button:hover { background:white; color:black }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width:940px), (prefers-reduced-motion: no-preference) and (max-aspect-ratio:1/1) {
+  .panel, #work .panel { flex-direction:column; align-items:start; justify-content:end; padding-bottom: max(46px,6svh) }
+  .copy { width:min(100%,500px) }
+  .gallery h2 { font-size:16px }
+  .switcher { position:static; margin-top:14px; gap:10px }
+  .card div { top:35%; width:78vw }
+  .card small { margin-top:10px }
+  h2 { font-size:clamp(30px,7vw,42px) }
+  .skills,.steps { font-size:clamp(12px,3.1vw,15px) }
+  dl div { padding-block:7px }
+  .closing h2 { font-size:clamp(44px,12vw,94px) }
+  .email { margin:18px 0 36px }
+}
+@media (prefers-reduced-motion: no-preference) and (max-height:590px) {
+  .panel,#work .panel { padding:62px var(--edge) 32px; overflow:auto; pointer-events:auto }
+  .label { margin-bottom:6px }
+  h2,.closing h2 { font-size:26px }
+  .steps,.skills { margin-top:7px; font-size:12px }
+  dl div { padding-block:4px }
+  .switcher { position:absolute; right:var(--edge); bottom:32px }
+  .card { font-size:24px }
+  .email { margin:10px 0 }
+  footer { padding:8px 0 }
+}
+@media (prefers-reduced-motion: no-preference) and (max-height:480px) and (orientation:landscape) {
+  .copy { width:65vw }
+  .card div { width:42vw }
+  .panel, #work .panel { justify-content:flex-end; align-items:flex-start; flex-direction:column }
+  #intro nav { position:absolute; bottom:36px; right:var(--edge) }
+  #intro .copy { width:53vw }
+}
+body.over-key { cursor:pointer }
+.terminal-controls { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px }
+.terminal-controls:has([hidden] + [hidden]) { display:none }
+.terminal-controls button { border:1px solid #9beac982; padding:10px 16px; background:#011d18ad; color:#b5ffde; border-radius:24px; font-size:13px }
+.terminal-controls button:hover { background:#bbffdf; color:#002419 }
+#terminal-output { color:#afffda; font:14px monospace; white-space:pre }
+@media (max-height:560px) { .terminal-controls { margin-top:5px } #play-key { padding:6px 10px } }
+.tools,#clock,.time-row,.presets { display:flex; align-items:center }
+.tools { gap:clamp(12px,2vw,32px) }
+#clock { gap:7px; font-variant-numeric:tabular-nums; min-height:44px; color:var(--paper) }
+#clock svg,#clock[aria-expanded=true],#clock:hover,.label,.stack { color:var(--highlight) }
+header:has(#time-panel:not([hidden])) { z-index:5 }
+#time-panel {
+  position:absolute; right:0; top:calc(100% + 8px); width:min(325px,100%);
+  background:color-mix(in srgb,var(--sky) 16%,#080b10 84%); text-shadow:none;
+  border:1px solid #ffffff38; border-radius:16px; padding:18px; box-shadow:0 16px 58px #0008;
+  max-height:calc(100dvh - 82px); overflow:auto; font-size:13px
+}
+.time-row,.presets { justify-content:space-between; gap:6px }
+.time-row output { color:var(--highlight); font-variant-numeric:tabular-nums; font-size:17px }
+#hour { display:block; margin:12px 0 6px; width:100%; height:32px; cursor:pointer; accent-color:var(--highlight) }
+.presets { padding-bottom:14px; border-bottom:1px solid #fff2; margin-bottom:12px }
+#time-panel button { padding:9px 8px; min-height:36px; font-size:12px; border-radius:8px; text-shadow:none }
+#time-panel button:hover,.presets button { background:#ffffff14 }
+#time-panel #done { background:var(--paper); color:#111; padding-inline:16px }
+#live { color:var(--highlight) }
+#live:disabled { color:#aaa; cursor:default }
+#sound[aria-pressed=true] .wave { color:var(--highlight) }
+body::after { box-shadow:inset 0 0 16vmin color-mix(in srgb,var(--sky) 12%,transparent) }
+@media(max-width:640px) {
+  .brand { font-size:0 }
+  .count { left:35% }
+  .tools { gap:12px }
+}
+@media(max-width:370px) {
+  #sound { font-size:0 }
+  #sound span:last-child { font-size:11px }
+  .count { left:32% }
+  #time-panel { padding:12px }
+}
+.brand img { display:none }
+.brand::before {
+  content:'';
+  display:block;
+  width:32px;
+  aspect-ratio:1;
+  background:var(--accent);
+  mask:url('./icon.svg') center/contain no-repeat;
+}
+.brand { position:relative }
+.brand::after {
+  content:'MK'; position:absolute; top:50%; left:5px;
+  transform:translateY(-50%); color:#08090b; letter-spacing:-1.8px;
+  font:800 14px 'Manrope Variable',sans-serif; letter-spacing:-1px;
+}
+#time-panel { z-index:6 }
+#intro h1 span,h2 span,li a[aria-current]::before { color:var(--highlight) }
+body:not(.rendering)::before { background-color:var(--sky); background-blend-mode:luminosity }
+@media(max-width:940px) {
+  .brand::before { width:26px }
+  .brand::after { font-size:12px; left:4px }
+}
+@media(max-width:410px) {
+  #sound { font-size:0; gap:0 }
+  #sound span:last-child { font-size:12px }
+  .tools { gap:13px }
+  .count { left:31% }
+}
+
+#commands:not([hidden]) {display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:8px}
+#commands button {color:#caffec;font:13px monospace;text-decoration:underline;text-underline-offset:4px;padding:5px 0}
+#terminal-output {white-space:normal;font-size:13px}
+.terminal-controls {gap:7px}
+@media (max-width:600px), (max-height:630px) {
+  .terminal-controls button {padding:6px 10px}
+  #about:has(#commands:not([hidden])) .copy p {display:none}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .copy,.closing,.gallery h2,.card span,.card small {translate:0 var(--lift,0px)}
+}
