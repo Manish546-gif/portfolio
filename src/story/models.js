@@ -229,7 +229,7 @@ export function terminal(parent, kit) {
     0.024,
   );
   computer.rotation.set(-0.04, 0.22, -0.12);
-  return { globe, keyboard };
+  return { globe, keyboard, computer };
 }
 
 export function explorer(parent, kit, lighting) {

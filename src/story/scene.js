@@ -1,3 +1,4 @@
+import {anomaly} from './anomaly.js'
 import { surfaceMaps } from "./textures.js";
 import { buildWorld } from "./world.js";
 import { lens } from "./lens.js";
@@ -45,6 +46,7 @@ export function createScene(canvas, lighting) {
   renderer.autoClear = false;
   renderer.setClearColor(0, 0);
   const film = lens(small);
+  const post=anomaly(small);
   const maps = surfaceMaps(renderer);
   const scene = new T.Scene();
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 10);
@@ -184,7 +186,7 @@ export function createScene(canvas, lighting) {
       size();
     }
   }
-  function draw(time, progress, entrance, bass = 0, dt = 0) {
+  function draw(time, progress, entrance, bass = 0, dt = 0, fx=null) {
     adapt(dt);
     const age = time - novaAt;
     const burst =
@@ -236,6 +238,7 @@ export function createScene(canvas, lighting) {
     dust.rotation.z =
       (time * 0.013 + progress * 0.36) *
       (1 - T.MathUtils.smoothstep(progress, 0, 0.32));
+    if(fx)post.begin(renderer,fx,bass);
     renderer.clear();
     renderer.render(scene, camera);
     film.draw(
@@ -247,7 +250,9 @@ export function createScene(canvas, lighting) {
       innerHeight,
       bass,
       burst,
+      fx,
     );
+    if(fx)post.end(renderer);
   }
   function size() {
     const w = innerWidth,
@@ -283,6 +288,7 @@ export function createScene(canvas, lighting) {
   });
   return {
     draw,
+    restore:world.restore,
     nova() {
       novaAt = last[0];
     },
@@ -312,6 +318,7 @@ export function createScene(canvas, lighting) {
       }
       maps.swell.dispose();
       world.dispose();
+      post.dispose();
       film.dispose();
       renderer.dispose();
     },

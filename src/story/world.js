@@ -1,3 +1,4 @@
+import {fracture} from './fracture.js'
 import { shoal } from "./shoal.js";
 import * as T from "three";
 import { workshop, terminal, explorer } from "./models.js";
@@ -158,7 +159,7 @@ export function buildWorld(small, rock, maps, lighting) {
   const haze = new T.FogExp2(0x09424b, 0.075);
   scene.fog = haze;
   const grass = island(reef, kit, rock, small, true);
-  const { globe, keyboard } = terminal(reef, kit);
+  const { globe, keyboard, computer } = terminal(reef, kit);
   const pillar = group(reef, 1.1, -0.1, -0.16);
   pillar.rotation.set(0.18, 0.32, -0.78);
   const sandstone = maps.material();
@@ -207,6 +208,7 @@ export function buildWorld(small, rock, maps, lighting) {
     0.12,
     0.84,
   );
+  const fragments=fracture(reef,computer,pillar,keyboard,rock,small);
   const grassTop = island(gate, kit, rock, small, false);
   const arch = group(gate, 0.25, 0.32, 0);
   arch.rotation.set(-0.09, -0.31, -0.11);
@@ -354,6 +356,7 @@ export function buildWorld(small, rock, maps, lighting) {
       if (ray.intersectObject(suit, true).some((hit) => hit.object.isMesh))
         waveAt = time;
     },
+    restore:fragments.restore,
     hit: (x, y) => keyboard.hit(camera, x, y),
     hover: keyboard.hover,
     press: (key, time, reduced) => keyboard.press(key, time, camera, reduced),
@@ -375,7 +378,7 @@ export function buildWorld(small, rock, maps, lighting) {
       await Promise.allSettled(screens);
       if (!disposed) await renderer.compileAsync(scene, camera);
     },
-    render(renderer, time, t, width, height, age, bass, burst) {
+    render(renderer, time, t, width, height, age, bass, burst, fx) {
       kit.clock.value = time;
       if (t < 0.61 || t > 4.91) return;
       const portrait = width < height;
@@ -436,7 +439,7 @@ export function buildWorld(small, rock, maps, lighting) {
       glowLight.position.set(1, 0, 2);
 
       if (reef.visible) {
-        swim(time);
+        swim(time+(fx?.mode===1?fx.phase*15:0));
         reef.position.y = -3.9 * (1 - sea);
         const pan = ease(t, 0.78, 1.46);
         camera.position.set(
@@ -523,6 +526,7 @@ export function buildWorld(small, rock, maps, lighting) {
           : 0.012;
       camera.position.y += swell * Math.sin(time * 0.92 + t * 3);
       camera.position.x += swell * 0.55 * Math.cos(time * 0.76 + t);
+      if(reef.visible)fragments.pose(fx,camera,bass)
       camera.lookAt(aim);
       camera.rotateZ(
         0.018 * Math.sin(t * 6.7) +

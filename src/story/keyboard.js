@@ -70,6 +70,8 @@ export function makeKeyboard(computer, display, idle, kit) {
     40,
   );
   board.add(keys);
+  keys.frustumCulled=false;
+  const cap=new T.Object3D();
   const offset = new T.Matrix4();
   function place(i, sink) {
     offset.makeTranslation(
@@ -109,7 +111,7 @@ export function makeKeyboard(computer, display, idle, kit) {
     c.shadowColor = "#4affad";
     c.shadowBlur = 14;
     c.font = "bold 78px monospace";
-    c.fillText("> " + text.slice(-11) + "_", 34, 285);
+    c.fillText("> " + text.slice(-14) + "_", 34, 285);
     c.shadowBlur = 0;
     c.font = "24px monospace";
     c.fillText("↵  RUN COMMAND", 40, 464);
@@ -139,6 +141,19 @@ export function makeKeyboard(computer, display, idle, kit) {
   }
   return {
     hit,
+    scatter(force,mode){
+      for(let i=0;i<40;i++){
+        if(!force){place(i,0);continue}
+        const a=i*2.4+force*4;
+        const distance=force*(mode===1?1.1:2.25);
+        cap.position.set(((i%10)-4.5)*cellX+distance*Math.sin(a),
+          force*(.8+(i%7)*.24)+.028,(Math.floor(i/10)-1.5)*cellZ+distance*Math.cos(a))
+        cap.rotation.set(force*(i%9),force*4,i*force)
+        cap.updateMatrix()
+        keys.setMatrixAt(i,cap.matrix)
+      }
+      keys.instanceMatrix.needsUpdate=true
+    },
     hover(index) {
       material.uniforms.hovered.value = index;
     },
@@ -152,7 +167,7 @@ export function makeKeyboard(computer, display, idle, kit) {
       const command = submitted ? text.trim() || "HELP" : null;
       if (key === "←") text = text.slice(0, -1);
       else if (submitted) text = command;
-      else text = (text + key).slice(-11);
+      else text = (text + key).slice(-14);
       idle.forEach((item) => (item.visible = false));
       output.visible = true;
       print();

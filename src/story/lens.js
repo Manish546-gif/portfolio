@@ -65,7 +65,7 @@ export function lens(small) {
       uniforms.origin.value.set(x, y);
       pressedAt = time;
     },
-    draw(renderer, world, time, t, width, height, bass, burst) {
+    draw(renderer, world, time, t, width, height, bass, burst, fx) {
       if (t < 0.7 || t > 1.56 || time < pressedAt) pressedAt = -10;
       const age = time - pressedAt;
       uniforms.age.value = age;
@@ -85,10 +85,11 @@ export function lens(small) {
       if (w !== target.width || h !== target.height) target.setSize(w, h);
       uniforms.pixel.value.set(1 / target.width, 1 / target.height);
       uniforms.amount.value = fade;
+      const previous=renderer.getRenderTarget();
       renderer.setRenderTarget(target);
       renderer.clear();
-      world.render(renderer, time, t, width, height, age, bass, burst);
-      renderer.setRenderTarget(null);
+      world.render(renderer, time, t, width, height, age, bass, burst, fx);
+      renderer.setRenderTarget(previous);
       renderer.render(view, camera);
     },
     dispose() {
