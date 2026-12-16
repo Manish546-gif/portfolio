@@ -59,7 +59,7 @@ export function createScene(canvas, lighting) {
     travel: { value: 0 },
     depthMix: { value: 0 },
   };
-  const themeKeys = ["sky", "zenith", "accent", "water", "sun"];
+  const themeKeys = ["sky", "zenith", "accent", "water", "shaft", "sun"];
   for (const key of themeKeys) uniforms[key] = { value: lighting[key] };
   const light = new T.Mesh(
     new T.PlaneGeometry(12, 12),
@@ -189,7 +189,8 @@ export function createScene(canvas, lighting) {
   function draw(time, progress, entrance, bass = 0, dt = 0, fx=null) {
     adapt(dt);
     const age = time - novaAt;
-    const burst =
+    const impact = fx?.mode === 26 ? Math.max(0, fx.seconds - 2.35) : 0;
+    const burst = 11 * impact * Math.exp(-5 * impact) +
       T.MathUtils.smoothstep(age, 0, 1) *
       (1 - T.MathUtils.smoothstep(age, 2, 6));
     uniforms.bass.value = bass;
@@ -250,7 +251,7 @@ export function createScene(canvas, lighting) {
       innerHeight,
       bass,
       burst,
-      fx,
+      fx?.mode === 26 ? null : fx,
     );
     if(fx)post.end(renderer);
   }

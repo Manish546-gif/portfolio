@@ -1,16 +1,16 @@
 // Local solar cycle with 06:00 sunrise and 18:00 sunset. No geolocation required.
 const keys = [
   // hour, horizon, zenith, thread, water
-  [0, "263978", "05081a", "8aabff", "104782"],
-  [4.5, "473672", "100e27", "b08bff", "24447a"],
-  [6, "f37f5d", "341e49", "ff6946", "166976"],
-  [7.5, "ffc485", "415b85", "ff7539", "1b8595"],
+  [0, "263978", "05081a", "8aabff", "142966"],
+  [4.5, "473672", "100e27", "b08bff", "392966"],
+  [6, "f37f5d", "341e49", "ff6946", "925879"],
+  [7.5, "ffc485", "415b85", "ff7539", "278899"],
   [12, "b7e8ff", "15467a", "36dbff", "0c919e"],
   [15.5, "e9d8b5", "20527a", "ffc168", "1b8291"],
-  [18, "ff5123", "46101d", "ff3a26", "126357"],
-  [19.5, "90385f", "160e32", "ff6597", "1b526c"],
-  [22, "293a78", "050820", "7b9fff", "12447e"],
-  [24, "263978", "05081a", "8aabff", "104782"],
+  [18, "ff5123", "46101d", "ff3a26", "91404e"],
+  [19.5, "90385f", "160e32", "ff6597", "4f2964"],
+  [22, "293a78", "050820", "7b9fff", "182a65"],
+  [24, "263978", "05081a", "8aabff", "142966"],
 ];
 const hex = (rgb) =>
   "#" +
@@ -23,7 +23,7 @@ const hex = (rgb) =>
     .join("");
 const rgb = (value) => value.match(/../g).map((v) => parseInt(v, 16) / 255);
 export function palette(minutes) {
-  const h = minutes / 60;
+  const h = ((minutes % 1440) + 1440) % 1440 / 60;
   const i = keys.findIndex((row) => row[0] > h);
   const a = keys[i - 1],
     b = keys[i];
@@ -39,6 +39,12 @@ export function palette(minutes) {
     zenith: blend(2),
     accent: blend(3),
     water: blend(4),
+    // Warm light near the horizon, silver moonlight after sunset.
+    shaft: blend(1).map((v,k) => {
+      const daylight = Math.max(0, Math.sin(phase));
+      const moon = Math.max(0, -Math.sin(phase));
+      return v * (1 - daylight - moon) + [0.64,0.96,1][k]*daylight + [0.36,0.5,1][k]*moon;
+    }),
     sun: [-0.37 * Math.cos(phase), Math.sin(phase)],
   };
 }

@@ -52,7 +52,7 @@ export function lens(small) {
         c.rgb*=1.-.54*edge;
         float grain=fract(sin(dot(gl_FragCoord.xy,vec2(21.391,73.17)))*41923.);
         gl_FragColor=vec4(c.rgb,c.a*amount);
-        #include <colorspace_fragment>
+        gl_FragColor= sRGBTransferOETF(gl_FragColor);
         gl_FragColor.rgb+=(grain-.5)*.017;
       }`,
     }),

@@ -144,11 +144,12 @@ export function makeKeyboard(computer, display, idle, kit) {
     scatter(force,mode){
       for(let i=0;i<40;i++){
         if(!force){place(i,0);continue}
-        const a=i*2.4+force*4;
-        const distance=force*(mode===1?1.1:2.25);
+        const falling=mode===3 || mode===6
+          const a=i*2.4+(mode===1?force*4:0);
+        const distance=force*(mode===1?1.1:falling?.73:2.25);
         cap.position.set(((i%10)-4.5)*cellX+distance*Math.sin(a),
-          force*(.8+(i%7)*.24)+.028,(Math.floor(i/10)-1.5)*cellZ+distance*Math.cos(a))
-        cap.rotation.set(force*(i%9),force*4,i*force)
+          (falling?Math.sin(force*Math.PI)*(.08+i%5*.042):force*(.8+(i%7)*.24))+.028,(Math.floor(i/10)-1.5)*cellZ+distance*Math.cos(a))
+        cap.rotation.set(force*(i%9),force*4,(i%7)*force)
         cap.updateMatrix()
         keys.setMatrixAt(i,cap.matrix)
       }

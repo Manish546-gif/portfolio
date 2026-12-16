@@ -6,12 +6,13 @@ Vite serves semantic HTML and plain CSS. Vanilla JavaScript keeps GSAP, Lenis an
 
 ## Interactive controls
 
-- Use the headphones button for keyboard-accessible controls. The list icon opens the four-track queue. Auto follows scrolling. Volume is saved on this device.
+- The player starts on Victory Lap Five. Enable Auto in the headphones menu to change tracks as you scroll. Water depth always affects the sound. Volume is saved on this device.
 - The player uses custom labels and live frequency bands. Submersion changes the player tint and filters the audio. The fish and light shafts are generated in Three.js and GLSL.
 
 - Victory Lap Five opens the story and stays through both water crossings. Follow scroll fades into São Paulo for Work, Blinding Lights for Process and Straight Up for Contact. Selecting a song manually pins it until Follow scroll is enabled again. The underwater filter follows scroll depth for all four songs.
 - The clock follows local time. Open it for a minute slider and four presets. Done keeps the preview until you choose Use local time or reload. The sun follows a 06:00–18:00 cycle, independent of location.
 - Tap a stone in the opening ring or tap the astronaut in Process. The classic Up Up Down Down Left Right Left Right B A sequence triggers a temporary blue burst. Reduced motion disables these effects.
+- Open About → Commands to try BLACKHOLE, EXPLODE or COLLAPSE. Rewind reverses the animation and Skip, Escape or RESET restores the scene. Reduced motion disables scene effects. Type MANISH, 2024, GODMODE or SELFDESTRUCT to reveal extra buttons.
 - In About, type on the physical or 3D keyboard and press Enter, or choose Commands. HELP shows the menu. SKILLS, PROJECTS, ORBIT and CONTACT navigate the story. RESUME downloads Manish_Kumar.pdf. The same PDF is linked in Contact.
 - The music analyser reads bass before the underwater filter. It changes the filament, particle size and lights. Sound effects play on key presses and water crossings only when audio is enabled.
 - The renderer limits resolution on touch devices and responds to sustained frame pressure. The water shader adds long waves, lens droplets and refraction. Moving underwater light patterns are projected onto the sand.
@@ -25,6 +26,14 @@ Vite serves semantic HTML and plain CSS. Vanilla JavaScript keeps GSAP, Lenis an
 - eslint.config.js
 - api/contact.js
 - tests/site.test.mjs
+- src/story/anomaly.frag
+- src/story/anomaly.js
+- src/story/comet.glsl
+- src/story/commands.css
+- src/story/commands.js
+- src/story/fracture.js
+- src/story/plume.js
+- src/story/timeline.js
 - src/story/audio.js
 - src/story/contact.css
 - src/story/contact.js

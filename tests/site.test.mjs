@@ -1,3 +1,5 @@
+import { palette } from "../src/story/time.js";
+import { names, sequence } from "../src/story/timeline.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import contact from "../api/contact.js";
@@ -34,6 +36,13 @@ test("scroll mix and manual pinning without starting a browser or audio device",
     audio.playlist.map((track) => track.title),
     ["Victory Lap Five", "São Paulo", "Blinding Lights", "Straight Up"],
   );
+  for (const progress of [0, 1, 3, 5, 0]) {
+    audio.submerge(progress);
+    assert.deepEqual(audio.playback(), {
+      index: 0, playing: false, auto: false, depth: waterDepth(progress),
+    });
+  }
+  audio.choose(null);
   for (const [progress, index] of [
     [0, 0],
     [1, 0],
@@ -91,4 +100,33 @@ test("contact API checks configuration, validates fields, sends only to owner an
   assert.deepEqual(await contact({ ...req, body: {} }, res), [400, false]);
   assert.deepEqual(await contact(req, res), [200, true]);
   assert.deepEqual(await contact(req, res), [429, false]);
+});
+
+test("all scene commands return to rest after a full run or early rewind", () => {
+  assert.equal(new Set(names).size, 25);
+  for (const name of names) {
+    const fx = sequence(name);
+    let peak = 0;
+    for (let i = 0; i < 900; i++) {
+      if (fx.step(1 / 60)) break;
+      peak = Math.max(peak, fx.phase);
+      assert.ok(fx.power >= 0 && fx.power <= 1);
+    }
+    assert.equal(peak, 1, name);
+    assert.equal(fx.phase, 0, name);
+    assert.equal(fx.power, 0, name);
+    const early = sequence(name);
+    early.step(1);
+    early.rewind();
+    assert.equal(early.step(1), true);
+    assert.equal(early.seconds, 0);
+  }
+});
+
+test("underwater lights follow solar elevation and wrap at midnight", () => {
+  const dusk = palette(1065), noon = palette(720), night = palette(1350);
+  assert.deepEqual(palette(1440), palette(0));
+  assert.ok(dusk.shaft[0] > dusk.shaft[2]);
+  assert.ok(night.shaft[2] > night.shaft[0]);
+  assert.ok(noon.water[1] > night.water[1]*2);
 });

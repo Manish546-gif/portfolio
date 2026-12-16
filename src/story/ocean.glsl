@@ -68,16 +68,18 @@ vec3 waterScene(vec3 air, vec2 p, float depth, float dawn, out float immersion, 
   }
   // View from below. Grazing rays darken at the edge of the transmission window.
   float up=clamp(rayY*1.64+.13+proximity*.3,0.,1.);
-  float angle=(p.x-sun.x*.68)/max(.35,1.28-p.y);
+  float elevation=max(0.,sun.y);
+  float flux=.21+.38*dawn+.41*elevation;
+  float angle=(p.x-sun.x*.79)/max(.35,1.1+.38*elevation-p.y);
   float beam=exp(-abs(angle)*3.);
   float shafts=waves(vec2(15.*angle+time*.105,time*.13));
   float extinction=exp(min(0.,(p.y-.52)*2.25));
   vec3 underwater=vec3(.003,.029,.042)+water*.64*extinction*(.44+.79*beam);
-  underwater+=(1.+.19*bass)*mix(water,vec3(1.),.3)*shafts*shafts*beam*extinction;
+  underwater+=(1.+.19*bass)*shaft*flux*shafts*shafts*beam*extinction;
   underwater+=water*.45*proximity*beam*exp(-abs(seam)*6.);
   float transmission=smoothstep(.12,.94,up+.94*slope.y);
   float sparkle=pow(max(0.,dot(n,normalize(vec3(-.18,.93,.26)))),54.);
-  vec3 ceiling=water*.69*transmission+mix(water,vec3(1.),.38)*sparkle;
+  vec3 ceiling=water*.69*transmission+shaft*flux*sparkle;
   underwater+=ceiling*(.15+.85*beam)*smoothstep(-.07,.27,rayY)*(.62+proximity);
   // Integrate attenuated light through the moving surface at several depths.
   if(immersion>.0){
@@ -91,8 +93,9 @@ vec3 waterScene(vec3 air, vec2 p, float depth, float dawn, out float immersion, 
       float narrow=abs(sin(39.*angle+4.3*driftField+2.1*perturb.x+z*.95+time*.12));
       rays+=exp(-mix(3.,8.,rayDensity)*narrow-z*1.65)*(.28+.84*rayDensity);
     }
-    underwater+=mix(water,vec3(.82,1.,1.),.46)*rays*beam*extinction*(.14+.25*dawn);
-    underwater*=mix(vec3(.54,.81,.94),vec3(1.),extinction);
+    underwater+=shaft*rays*beam*extinction*(.05+.42*flux);
+    underwater*=mix(vec3(.54,.81,.94),vec3(1.),extinction)*(.61+.39*flux);
+    underwater+=shaft*beam*beam*extinction*flux*.17;
   }
   vec3 result=mix(above,underwater,immersion);
   // A narrow dark lip and a reflected highlight replace the bright moving wipe.

@@ -1,5 +1,5 @@
 uniform float time, travel, depthMix, bass, nova;
-uniform vec3 sky, zenith, accent, water;
+uniform vec3 sky, zenith, accent, water, shaft;
 uniform vec2 sun;
 varying vec2 point;
 

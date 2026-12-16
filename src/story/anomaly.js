@@ -1,5 +1,6 @@
 import * as T from "three";
-import fragmentShader from "./anomaly.frag?raw";
+import comet from "./comet.glsl?raw";
+import shader from "./anomaly.frag?raw";
 
 // Capture the complete ocean and perspective passes only while a command runs.
 export function anomaly(small) {
@@ -10,7 +11,7 @@ export function anomaly(small) {
     mode:{value:0}, power:{value:0}, bass:{value:0}, seconds:{value:0}
   };
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    uniforms,fragmentShader,depthTest:false,depthWrite:false,
+    uniforms,fragmentShader:shader.replace("// COMET",comet),depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 uv0;
     void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}`
   }));

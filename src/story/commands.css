@@ -1,0 +1,25 @@
+#library {
+  width:min(620px,94vw);max-height:86svh;overflow:auto;overscroll-behavior:contain;
+  padding:clamp(18px,4vw,32px);color:#edfef8;background:linear-gradient(140deg,#0c2729f7,#071417 68%);
+  border:1px solid #8ff3da49;border-radius:20px;box-shadow:0 22px 88px #0009;
+}
+#library::backdrop {background:#0009;backdrop-filter:blur(9px)}
+#library h2{font-size:clamp(24px,6vw,36px);letter-spacing:-.045em}
+#library h3{font:500 11px monospace;color:#82dec9;letter-spacing:.14em;text-transform:uppercase;margin:22px 0 10px}
+#library input{margin-top:20px;padding:13px 12px;background:#0004;width:100%;border-radius:9px;border:1px solid #fff3;font:14px monospace;color:white}
+#library input::placeholder{color:#b8c9c6}
+#library>div{display:flex;gap:6px;flex-wrap:wrap}
+#library button,#cinema button{border:1px solid #c1ffff30;border-radius:7px;padding:11px 12px;font:12px monospace;background:#b2e7ed0a}
+#library button:hover,#cinema button:hover{background:#90ffdf;color:#041718}
+#library .dismiss{position:absolute;right:16px;top:14px;font:22px sans-serif;border:none;background:transparent;color:white}
+#library #effects :is(:first-child,:nth-child(2),:nth-child(3)){border-color:#97f6db78;color:#aaffdf;background:#67e5ac12}
+#cinema {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;background:none;color:white;border:0;padding:0;overflow:hidden}
+#cinema::backdrop{background:transparent}
+body:has(#cinema[open]) :is(main,header,#chapters,#scroll,#player){opacity:0;pointer-events:none}
+#cinema .scene-caption,#cinema .scene-controls{position:absolute;display:flex;align-items:center;gap:12px;bottom:max(28px,env(safe-area-inset-bottom));text-shadow:0 1px 6px #000}
+.scene-caption {left:var(--edge);font:12px monospace;letter-spacing:.14em}
+.scene-controls{right:var(--edge)}
+#cinema button{background:#061119c9;border-radius:20px}
+#scene-meter{height:4px;width:min(19vw,180px);accent-color:#abffed}
+#scene-message {position:absolute;width:100%;text-align:center;bottom:18%;font:600 clamp(14px,2vw,24px) monospace;letter-spacing:.21em;text-shadow:0 2px 14px black}
+@media(max-width:600px){#cinema .scene-caption{top:30px;bottom:auto;left:50%;transform:translateX(-50%)}#cinema .scene-controls{left:0;right:0;justify-content:center}#library button{padding:10px;font-size:11px}}

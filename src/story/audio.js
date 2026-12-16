@@ -18,7 +18,7 @@ let context,
   filter,
   depth = 0,
   position = 0,
-  pinned = null;
+  pinned = 0;
 const decks = [];
 export function playback() {
   return {
@@ -211,4 +211,38 @@ export async function setAudio(enabled) {
 export function disposeAudio() {
   decks.forEach(({ audio }) => audio.pause());
   context?.close();
+}
+
+// The effect bus bypasses the music filter and follows the same mute/volume gain.
+export function soundscape(){
+  if(!audible)return null
+  const voice=context.createOscillator(), gain=context.createGain()
+  const pan=context.createStereoPanner()
+  const buffer=context.createBuffer(1,context.sampleRate*2,context.sampleRate)
+  const samples=buffer.getChannelData(0)
+  for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+  const wind=context.createBufferSource(), filterNode=context.createBiquadFilter()
+  wind.buffer=buffer
+  wind.loop=true
+  gain.gain.value=0
+  wind.connect(filterNode).connect(gain)
+  voice.connect(gain).connect(pan).connect(master)
+  voice.start()
+  wind.start()
+  return {
+    update({phase,mode,power}){
+      const now=context.currentTime
+      const hit=mode===26?Math.exp(-Math.abs(phase-1)*26):[2,4,24].includes(mode)?Math.exp(-Math.abs(phase-.33)*27):0
+      voice.frequency.setTargetAtTime(85-53*phase+hit*14,now,.05)
+      filterNode.frequency.setTargetAtTime(175+phase*560+hit*1900,now,.035)
+      gain.gain.setTargetAtTime((.075+hit*.25)*power,now,.025)
+      pan.pan.setTargetAtTime(Math.sin(phase*10)*.55,now,.04)
+    },
+    stop(){
+      gain.gain.setTargetAtTime(0,context.currentTime,.018)
+      wind.stop(context.currentTime+.12)
+      voice.stop(context.currentTime+.12)
+      voice.onended=()=>{pan.disconnect();voice.disconnect();wind.disconnect()}
+    }
+  }
 }

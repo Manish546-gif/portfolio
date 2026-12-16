@@ -411,7 +411,7 @@ export function buildWorld(small, rock, maps, lighting) {
       const fly = ease(t, 2.46, 2.72);
       const lift = ease(t, 3.53, 3.83);
       const depart = ease(t, 4.12, 4.91);
-      const { sun, sky, accent, water } = lighting;
+      const { sun, sky, accent, water, shaft } = lighting;
       haze.color
         .fromArray(reef.visible ? water : sky)
         .convertSRGBToLinear()
@@ -436,6 +436,24 @@ export function buildWorld(small, rock, maps, lighting) {
           .fromArray(accent)
           .convertSRGBToLinear()
           .multiplyScalar(1 + bass * 0.63 + burst);
+      if (reef.visible) {
+        const noon = Math.max(0, sun[1]);
+        light.position.set(sun[0]*16, 1.7+6*noon, 2.6);
+        light.color.fromArray(shaft);
+        light.intensity = .58 + daylight*1.12 + noon*1.88;
+        rim.position.set(-sun[0]*12, 2, -3);
+        rim.color.fromArray(water).lerp(light.color, .35);
+        rim.intensity = 1.35 + daylight*2.3 + bass;
+        fill.color.fromArray(water);
+        fill.groundColor.fromArray(water).multiplyScalar(.34);
+        fill.intensity = .38 + daylight*.83;
+        crtLight.intensity = 1.6 + daylight + bass;
+        haze.density = .097 - noon*.033;
+      } else {
+        rim.position.set(4,1,-4);
+        fill.color.setHex(0xb6d5ff);
+        fill.groundColor.setHex(0x46302a);
+      }
       glowLight.position.set(1, 0, 2);
 
       if (reef.visible) {

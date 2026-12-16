@@ -169,7 +169,7 @@
       <div class="transport">
         <button
           id="follow"
-          aria-pressed="true"
+          aria-pressed="false"
           aria-label="Follow scroll"
           title="Follow scroll"
         >
@@ -262,11 +262,7 @@
               <button id="help-key" hidden>Commands</button>
               <output id="terminal-output" aria-live="polite" hidden></output>
             </div>
-            <div id="commands" hidden aria-label="Terminal commands">
-              <button>Skills</button><button>Projects</button
-              ><button>Resume</button><button>Contact</button
-              ><button>Orbit</button>
-            </div>
+
           </div>
         </div>
       </section>
@@ -365,6 +361,35 @@
                 <a id="resume" download="Manish_Kumar.pdf">Resume &darr;</a>
                 <a href="https://x.com/manishkuma56415">X ↗</a>
               </nav>
+              <button id="return-home" type="button">
+                <span>Ride the comet<small>Back to top ↑</small></span>
+                <svg viewBox="0 0 92 64" width="92" height="64" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="moon" cx=".19" cy=".83" r=".87">
+                      <stop stop-color="#06070b"/>
+                      <stop offset=".72" stop-color="#141824"/>
+                      <stop offset=".95" stop-color="currentColor"/>
+                      <stop offset="1" stop-color="white"/>
+                    </radialGradient>
+                    <linearGradient id="wake" x1="0" y1="1" x2="1" y2="0">
+                      <stop stop-color="currentColor" stop-opacity="0"/>
+                      <stop offset=".76" stop-color="currentColor"/>
+                      <stop offset="1" stop-color="white"/>
+                    </linearGradient>
+                  </defs>
+                  <g transform="rotate(-29 46 32)">
+                    <ellipse cx="46" cy="32" rx="43" ry="11" stroke="currentColor" stroke-opacity=".45"/>
+                    <circle cx="46" cy="32" r="20" fill="url(#moon)"/>
+                    <path d="M3 32a43 11 0 0 0 86 0" stroke="currentColor" stroke-width=".8"/>
+                  </g>
+                  <g class="flyby">
+                    <path d="M9 56Q54 47 83 13Q61 47 9 56" fill="url(#wake)"/>
+                    <circle cx="83" cy="13" r="2.5" fill="white"/>
+                  </g>
+                  <path d="M14 15h8m-4-4v8m58 28h5m-2.5-2.5v5" stroke="currentColor"/>
+                  <path d="M9 30h2m24-24h2m26 48h2" stroke="white" stroke-width="1.5"/>
+                </svg>
+              </button>
             </footer>
           </div>
         </div>
@@ -445,6 +470,19 @@
           >Visit live site ↗</a
         >
       </div>
+    </dialog>
+    <dialog id="library" aria-labelledby="library-name" data-lenis-prevent>
+      <button class="dismiss" aria-label="Close commands">×</button>
+      <h2 id="library-name">Subsea terminal</h2>
+      <input id="command-search" aria-label="Type a command and press Enter" placeholder="Type a command and press Enter" maxlength="24" autocomplete="off" spellcheck="false">
+      <h3>Scene commands</h3><div id="effects"></div>
+      <h3>Portfolio</h3>
+      <div><button>Skills</button><button>Projects</button><button>Resume</button><button>Contact</button><button>Orbit</button></div>
+    </dialog>
+    <dialog id="cinema" aria-labelledby="scene-name" data-lenis-prevent>
+      <div class="scene-caption"><span id="scene-name"></span><progress id="scene-meter" max="1" value="0" aria-label="Effect position"></progress></div>
+      <output id="scene-message" aria-live="polite"></output>
+      <div class="scene-controls"><button id="reverse-scene">↶ Rewind</button><button id="skip-scene" autofocus>Skip · Esc</button></div>
     </dialog>
   </body>
 </html>

@@ -1,9 +1,11 @@
+import { plume } from './plume.js'
 import * as T from 'three'
 
 const smooth=T.MathUtils.smoothstep
 // Save the actual meshes, including instance transforms. Every cinematic pose is
 // evaluated from the originals so a reversal never accumulates integration error.
 export function fracture(reef,computer,pillar,keyboard,rock,small){
+  const wake=plume(reef,small)
   const parts=[...computer.children,...pillar.children]
   const home=parts.map(node=>({p:node.position.clone(),q:node.quaternion.clone(),s:node.scale.clone()}))
   const chips=new T.InstancedMesh(rock,new T.MeshStandardMaterial({
@@ -22,6 +24,7 @@ export function fracture(reef,computer,pillar,keyboard,rock,small){
     const a=i*2.399963, z=2*((i*.618034)%1)-1, d=Math.sqrt(1-z*z)
     return new T.Vector3(d*Math.cos(a),z,d*Math.sin(a))
   })
+  const inverse=pillar.quaternion.clone().invert()
   const originals=new Map()
   reef.traverse(item=>{
     if(item.material?.isMeshStandardMaterial)originals.set(item.material,item.material.wireframe)
@@ -31,6 +34,7 @@ export function fracture(reef,computer,pillar,keyboard,rock,small){
     if(!active)return
     active=false
     chips.visible=meteor.visible=false
+    wake(0,0)
     lamp.intensity=0
     reef.scale.setScalar(1)
     originals.forEach((wire,mat)=>mat.wireframe=wire)
@@ -50,11 +54,13 @@ export function fracture(reef,computer,pillar,keyboard,rock,small){
     const fall=m===3||m===6
     const drift=m===12||m===18
     const u=Math.max(0,t-.32)
+    wake(hole?1:blast?2:fall?3:0,hole?seconds:fall?seconds-1.15:u*4.8)
     const force=hole?smooth(t,.08,.87):blast?1-Math.exp(-u*8):fall?smooth(t,.16,.88):drift?power:0
     const shock=blast?Math.exp(-u*10)*smooth(t,.31,.35):0
     if(m===15)originals.forEach((wire,mat)=>mat.wireframe=t>.07 || wire)
     lamp.color.set(hole?0xffbc68:m===5?0x6699ff:0xff4717)
-    lamp.intensity=hole?force*8:shock*38+(m===5?power*9:0)
+    lamp.intensity=hole?force*23:shock*65+(m===5?power*9:0)
+    lamp.position.set(hole?Math.sin(seconds*3)*.76:-.25,hole?.12:.35,hole?1.1:.65)
     if(hole)reef.scale.setScalar(1-.97*smooth(t,.51,.94))
     if(force>0 || hole || blast || fall || drift){
       for(let i=0;i<parts.length;i++){
@@ -63,11 +69,15 @@ export function fracture(reef,computer,pillar,keyboard,rock,small){
         node.quaternion.copy(base.q)
         node.scale.copy(base.s)
         const f=force*(.85+.15*v.z)
+        // Convert displacement in reef coordinates back into each tilted parent's space.
+        const local=node.parent===pillar
+        if(local)node.position.applyQuaternion(pillar.quaternion)
         if(hole){
           const angle=force*6.1+i*1.71
-          center.set(-node.parent.position.x,1.1-node.parent.position.y,.15)
+          center.set(-node.parent.position.x,-.12-node.parent.position.y,.15)
           node.position.lerp(center,force)
           node.position.x+=Math.sin(angle)*Math.sin(force*Math.PI)*1.5
+          node.position.y+=Math.cos(angle)*Math.sin(force*Math.PI)*.78
           node.position.z+=Math.cos(angle)*Math.sin(force*Math.PI)
           node.scale.multiplyScalar(1-force*.96)
         }else if(blast){
@@ -75,18 +85,24 @@ export function fracture(reef,computer,pillar,keyboard,rock,small){
           node.position.y+=u*(4.-10.*u)
         }else if(fall){
           const tau=Math.max(0,t-.11-(i%7)*.029)
-          const h=Math.max(0,base.p.y+node.parent.position.y+.8)
+          const h=Math.max(0,node.position.y+node.parent.position.y+.79)
           const hit=Math.sqrt(h/10)
           const bounce=Math.max(0,tau-hit)
           node.position.y+=Math.max(-h,-10*tau*tau)+Math.max(0,bounce*(5*hit-10*bounce))
           node.position.x+=v.x*f*1.45
           node.position.z+=v.z*f
         }else node.position.addScaledVector(v,f*(m===18?.25+bass:.85))
+        if(local)node.position.applyQuaternion(inverse)
         node.rotateOnAxis(axis,f*(i%2?1:-1)*(drift?.85:3.7))
       }
       keyboard.scatter(force,m)
     }
-    const tremor=shock*.18+(fall?.061*force:0)+(m===5?.032*power:0)
+    if(m===23){
+      camera.position.x+=power*(fx.x||0)*6
+      camera.position.y-=power*(fx.y||0)*4
+      camera.position.z-=power*1.3
+    }
+    const tremor=shock*.18+(fall?.085*Math.exp(-Math.abs(t-.48)*11):0)+(m===5?.032*power:0)
     camera.position.x+=tremor*Math.sin(92*seconds)
     camera.position.y+=tremor*Math.cos(73*seconds)
     camera.position.z+=hole?.82*force:blast?.54*force:0
@@ -104,13 +120,14 @@ export function fracture(reef,computer,pillar,keyboard,rock,small){
       if(hole){
         const radius=(1-force)*speed
         const angle=i*2.4+seconds*(.3+size*4)+force*4
-        temp.position.set(radius*Math.cos(angle),1.1+v.y*radius*.54,radius*Math.sin(angle))
+        temp.position.set(radius*Math.cos(angle),v.y*radius*.36+radius*.24*Math.cos(angle),radius*Math.sin(angle))
       }else{
         temp.position.copy(v).multiplyScalar(blast?force*speed:2+force)
-        temp.position.y+=blast?u*(4-12*u):fall?1.3-force*4:Math.sin(seconds+i)*.4
+        temp.position.y+=blast?u*(4-12*u):fall?.65-force*4:Math.sin(seconds+i)*.4
+        if(fall || blast)temp.position.y=Math.max(-.77+size,temp.position.y)
       }
       temp.rotation.set(seconds+i,i*3+force*7,seconds*.8)
-      temp.scale.setScalar(size*(blast?smooth(u,0,.06):power)*(hole?1-force:1))
+      temp.scale.setScalar(size*(blast?smooth(u,0,.06):fall?force:power)*(hole?1-force:1))
       temp.updateMatrix()
       chips.setMatrixAt(i,temp.matrix)
     }

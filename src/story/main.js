@@ -1,3 +1,4 @@
+import {initCommands} from "./commands.js";
 import resumeURL from "../assets/Manish_Kumar.pdf?url";
 import { initContact } from "./contact.js";
 import { initPlayer } from "./player.js";
@@ -6,7 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { initProjects } from "./projects.js";
-import { setAudio, disposeAudio, submerge, beat, cue } from "./audio.js";
+import { setAudio, disposeAudio, submerge, beat, cue, soundscape } from "./audio.js";
 
 gsap.registerPlugin(ScrollTrigger);
 const select = (selector) => document.querySelector(selector);
@@ -50,20 +51,25 @@ function keyboardReady() {
   return (
     scene &&
     !dialog.open &&
-    !project.open &&
+    !project.open && !effects.active && !flight &&
     state.progress >= 0.88 &&
     state.progress <= 1.4
   );
 }
 const help = select("#help-key");
-const commands = select("#commands");
-function showCommands(open) {
-  commands.hidden = !open;
-  help.setAttribute("aria-expanded", String(open));
-}
-help.setAttribute("aria-controls", "commands");
-showCommands(false);
-help.onclick = () => showCommands(commands.hidden);
+const commands=select("#library")
+const effects=initCommands({
+  motion,
+  lock(open){if(open)lenis?.stop();else lenis?.start()},
+  restore(){scene?.restore()},
+  run(command){
+    readout.textContent=execute(command)
+    readout.hidden=false
+  }
+})
+help.setAttribute("aria-controls","library")
+help.setAttribute("aria-expanded","false")
+help.onclick=()=>effects.show(true)
 function execute(command) {
   const destinations = new Map([
     ["SKILLS", 2],
@@ -71,7 +77,9 @@ function execute(command) {
     ["CONTACT", 5],
     ["ORBIT", 4],
   ]);
-  showCommands(command === "HELP");
+  effects.show(command==="HELP")
+  const effect=effects.start(command)
+  if(effect)return effect
   if (destinations.has(command)) {
     navigate(destinations.get(command));
     return command;
@@ -83,12 +91,6 @@ function execute(command) {
   if (command === "HELP") return "Choose or type a command";
   return "Try HELP";
 }
-commands.onclick = (e) => {
-  if (e.target.matches("button")) {
-    readout.textContent = execute(e.target.textContent.toUpperCase());
-    readout.hidden = false;
-  }
-};
 function playKey(key) {
   if (!keyboardReady()) return;
   const result = scene.press(key, motion.matches);
@@ -109,7 +111,7 @@ function keyUnderPointer(e) {
   return scene.hit(e.clientX, e.clientY);
 }
 window.addEventListener("pointermove", (e) => {
-  if (!scene || e.pointerType === "touch") return;
+  if (!scene || effects.active || e.pointerType === "touch") return;
   document.body.style.setProperty("--mx", e.clientX + "px");
   document.body.style.setProperty("--my", e.clientY + "px");
   const key = keyUnderPointer(e);
@@ -263,11 +265,56 @@ document.addEventListener("focusin", (e) => {
   if (!index.contains(e.target) && !counter.contains(e.target)) menu(false);
 });
 
+// One clock controls the scroll position, shader and impact. Keep the
+// document at the hero during the short afterglow.
+let flight = null;
+function land() {
+  if (!flight) return;
+  flight.audio?.stop();
+  flight = null;
+  document.body.classList.remove("returning");
+  lenis.scrollTo(0, { immediate: true, force: true });
+  lenis.start();
+  update();
+  select("h1").focus({preventScroll:true});
+}
+function launch() {
+  if (flight) return;
+  menu(false);
+  player.open(false);
+  lenis.stop();
+  flight = { mode:26, seconds:0, phase:0, power:0, from:window.scrollY, audio:soundscape() };
+  document.body.classList.add("returning");
+}
+function fly(dt) {
+  const f = flight;
+  f.seconds += Math.min(dt,.1);
+  const t = clamp(f.seconds/2.35);
+  f.phase = 1.22*t - .22*t*t;
+  f.power = clamp(f.seconds/.19)*clamp((3.31-f.seconds)/.53);
+  if (f.seconds >= 3.31) { land(); return null; }
+  const y = f.from*(1-t*t*(3-2*t));
+  if (window.scrollY !== Math.round(y)) {
+    lenis.scrollTo(y, { immediate:true, force:true });
+    update();
+  }
+  f.audio?.update({...f,phase:f.seconds/2.35});
+  return f;
+}
+document.addEventListener("keydown", e => {
+  if (flight && (e.key==="Escape" || e.key==="Tab")) {
+    e.preventDefault();
+    land();
+  }
+},true);
 function navigate(number) {
+  if (flight) land();
+  if (number===0 && current>0 && scene && lenis && !motion.matches) return launch();
   menu(false);
   const target = chapters[number];
-  const focus = () =>
-    target.querySelector("h1,h2").focus({ preventScroll: true });
+  const focus = () => {
+    if (select("#time-panel").hidden) target.querySelector("h1,h2").focus({ preventScroll: true });
+  };
   if (lenis) {
     lenis.scrollTo(toScroll(number === 3 ? projects[0] : stops[number]), {
       duration: Math.min(2.8, 1.25 + Math.abs(current - number) * 0.42),
@@ -284,6 +331,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     navigate(chapters.indexOf(select(link.hash)));
   };
 });
+select("#return-home").onclick = () => navigate(0);
 scroll.onclick = () => {
   if (current === 3 && lenis && state.slide < 2) changeSlide(1);
   else navigate((current + 1) % chapters.length);
@@ -344,15 +392,10 @@ function update() {
       "Chapter " + (next + 1) + " of 6, open index",
     );
     const more = next === 3 && slide < 2 && !reduced;
-    scroll.textContent = next === 5 ? "Back to top" : "Scroll";
-    scroll.setAttribute(
-      "aria-label",
-      next === 5
-        ? "Back to top"
-        : more
-          ? "Next project"
-          : "Scroll to " + links[next + 1]?.textContent,
-    );
+    scroll.hidden = next === 5;
+    if (!scroll.hidden) {
+      scroll.setAttribute("aria-label", more ? "Next project" : "Scroll to " + links[next + 1].textContent);
+    }
     if (reduced) scene?.draw(0, next, 1);
   }
   const dist = Math.min(next ? p - cuts[next] : 1, cuts[next + 1] - p);
@@ -401,7 +444,7 @@ function update() {
   state.progress = reduced ? next : position;
   play.hidden = !keyboardReady();
   help.hidden = play.hidden;
-  if (play.hidden && !commands.hidden) showCommands(false);
+  if(play.hidden && commands.open)effects.show(false);
   if (play.hidden) {
     document.body.classList.remove("over-key");
     scene?.hover(-1);
@@ -421,7 +464,8 @@ function frame(seconds) {
   }
   // Avoid a time jump after the tab or a project has covered the scene.
   if (dt < 0.012) return;
-  elapsed += Math.min(0.05, dt);
+  const fx=flight ? fly(dt) : effects.tick(dt)
+  elapsed += Math.min(.05,dt)*(fx?.mode===13?.1:1);
   lastFrame = seconds;
   player.paint(seconds);
   scene?.draw(
@@ -430,9 +474,11 @@ function frame(seconds) {
     state.entrance,
     beat(Math.min(0.1, dt)),
     dt,
+    fx,
   );
 }
 function configure() {
+  land();
   trigger?.kill();
   lenis?.destroy();
   lenis = null;
@@ -498,6 +544,8 @@ sound.onclick = () => {
   toggle(!enabled);
 };
 window.addEventListener("pagehide", (event) => {
+  land();
+  effects.stop();
   if (event.persisted) return;
   gsap.ticker.remove(frame);
   trigger?.kill();
