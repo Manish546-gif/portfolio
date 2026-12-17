@@ -26,6 +26,8 @@ void main(){
   float orbitAngle=nova*.64*exp(-length(p)*1.6);
   p=mat2(cos(orbitAngle),sin(orbitAngle),-sin(orbitAngle),cos(orbitAngle))*p;
   float leave=smoothstep(.08,.64,t);
+  // Expand the core and its rays on musical attacks even at travel == 0.
+  p /= 1.+.18*bass*(1.-leave);
   float summit=smoothstep(2.1,2.98,t);
   float dark=smoothstep(3.15,4.,t);
   float finale=smoothstep(4.08,4.97,t);

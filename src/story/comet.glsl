@@ -1,8 +1,8 @@
 // Screen-space ion trail. Use the same projection origin as the hero orbit.
+uniform vec2 launchOrigin;
 vec3 comet(vec2 unit, vec3 scene) {
   vec2 target = vec2(.5, aspect < 1. ? .65 : .5);
-  vec2 origin = vec2(1.015,.075);
-  vec2 path = (target-origin)*unit;
+  vec2 path = (target-launchOrigin)*unit;
   vec2 axis = normalize(path);
   vec2 p = (uv0-target)*unit;
   float flight = min(1.,phase);
@@ -19,7 +19,7 @@ vec3 comet(vec2 unit, vec3 scene) {
   // Different scales of turbulence carry the vapor away from the path.
   float tail = max(0.,along);
   float drift = tail + age*.18;
-  float scale = .54+.64*flight;
+  float scale = (.54+.64*flight)*(aspect<1. ? 1.27 : 1.);
   float pulse = .78+.33*noise2(vec2(seconds*10.,1.))+.49*exp(-abs(flight-.74)*21.);
   vec2 field = vec2(dot(p,axis)*15.+seconds*.37,side*41.-seconds*.56);
   float roll = noise2(field);
@@ -42,8 +42,9 @@ vec3 comet(vec2 unit, vec3 scene) {
   col = mix(col,vec3(.28,.39,.4)+ion*.21*light,soot*exp(-age*1.8)*.68);
   col += light*(ion*(vapor*(.28+eddy)+nose)+ice*fire*(.36+eddy)*exp(-tail*5.));
   // Detached streaks have individual release times, drag and cooling rates.
-  if(along>0. && abs(side)<.21){
+  if(along>0. && abs(side)<.21 && along<.74){
     for(int i=0;i<13;i++){
+      if(aspect<1. && i>=8)break;
       float id = float(i);
       float seed = rand(vec2(id,7.));
       float life = fract(seconds*(.62+.48*seed)+id*.618);

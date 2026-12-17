@@ -1087,3 +1087,13 @@ body.returning :is(main,header,#chapters,#scroll,#player) {
 }
 
 body.returning::after { opacity: 0; }
+#skip-flight {
+  position: fixed;
+  z-index: 5;
+  right: var(--edge);
+  bottom: max(12px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  min-width: 52px;
+  font-size: 12px;
+  text-shadow: 0 1px 5px black;
+}

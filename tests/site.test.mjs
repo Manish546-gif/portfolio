@@ -21,7 +21,7 @@ test("depth is reversible, bounded and independent of playback", () => {
   );
 });
 
-test("scroll mix and manual pinning without starting a browser or audio device", async () => {
+async function loadAudio(extra = "") {
   // Replace only the Vite asset imports when running the module in Node.
   const code = readFileSync("src/story/audio.js", "utf8")
     .replace(
@@ -29,9 +29,45 @@ test("scroll mix and manual pinning without starting a browser or audio device",
       new URL("../src/story/water.js", import.meta.url).href,
     )
     .replace(/import (\w+) from ['"].*?\.mp3['"]/g, "const $1='fixture'");
-  const audio = await import(
-    "data:text/javascript;base64," + Buffer.from(code).toString("base64")
+  return import(
+    "data:text/javascript;base64," + Buffer.from(code + extra).toString("base64")
   );
+}
+
+test("hero registers a vocal onset before scrolling and settles in silence", async () => {
+  const audio = await loadAudio(`
+    context = { sampleRate: 48000 };
+    bins = new Float32Array(1024).fill(-Infinity);
+    analyser = { fftSize: 2048, getFloatFrequencyData() {} };
+    audible = true;
+    export function vocal(db) { bins[24] = db; }
+  `);
+  assert.equal(audio.beat(1/60), 0);
+  audio.vocal(-20);
+  assert.ok(audio.beat(1/60) > .3);
+  audio.vocal(-Infinity);
+  for (let i = 0; i < 60; i++) audio.beat(1/60);
+  assert.ok(audio.beat(1/60) < .01);
+});
+
+test("comet impact and effect sound cues follow visual phase", async () => {
+  const { effectMix, soundscape } = await loadAudio();
+  assert.equal(soundscape(), null);
+  const flight = seconds => effectMix({mode:26, seconds, phase:Math.min(seconds/2.35, 1)});
+  assert.ok(flight(2.35).tone > flight(2.30).tone);
+  assert.ok(flight(2.35).tone > flight(2.90).tone);
+  assert.equal(flight(2.35).pan, 0);
+  for (let mode = 1; mode <= names.length; mode++) {
+    for (const phase of [0, .33, .48, .71, 1]) {
+      const mix = effectMix({mode, phase, reverse:true});
+      assert.ok(mix.pitch > 0 && mix.cutoff > 0 && Math.abs(mix.pan) <= 1);
+      assert.ok(mix.tone >= 0 && mix.air >= 0);
+    }
+  }
+});
+
+test("scroll mix and manual pinning without starting a browser or audio device", async () => {
+  const audio = await loadAudio();
   assert.deepEqual(
     audio.playlist.map((track) => track.title),
     ["Victory Lap Five", "São Paulo", "Blinding Lights", "Straight Up"],

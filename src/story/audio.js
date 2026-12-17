@@ -64,6 +64,7 @@ let analyser,
   audible = false,
   submerged = false;
 let average = 0,
+  midAverage = 0,
   pulse = 0,
   volume = 0.45;
 export const spectrum = new Uint8Array(48);
@@ -92,7 +93,16 @@ export function beat(dt) {
   }
   const bass = Math.sqrt(energy / Math.max(1, count));
   average += (bass - average) * (1 - Math.exp(-dt * 3));
-  const attack = Math.max(0, Math.min(1, (bass - average) * 6));
+  // Vocal intros can have little sub-bass. Detect transients against a moving
+  // baseline so sustained notes don't keep the star inflated.
+  let midEnergy = 0;
+  for (let i = Math.ceil(180 / binHz); i * binHz <= 2400; i++) {
+    midEnergy += 10 ** (bins[i] / 10);
+  }
+  const mid = Math.sqrt(midEnergy);
+  midAverage += (mid - midAverage) * (1 - Math.exp(-dt * 4));
+  const attack = Math.max(0, Math.min(1, (bass - average) * 9),
+    Math.min(.65, (mid - midAverage) * 5));
   pulse = Math.max(attack, pulse * Math.exp(-dt * 6));
   return pulse;
 }
@@ -204,7 +214,7 @@ export async function setAudio(enabled) {
   );
   spectrum.fill(0);
   audible = enabled;
-  pulse = average = 0;
+  pulse = average = midAverage = 0;
   return enabled;
 }
 
@@ -213,36 +223,97 @@ export function disposeAudio() {
   context?.close();
 }
 
-// The effect bus bypasses the music filter and follows the same mute/volume gain.
-export function soundscape(){
-  if(!audible)return null
-  const voice=context.createOscillator(), gain=context.createGain()
-  const pan=context.createStereoPanner()
-  const buffer=context.createBuffer(1,context.sampleRate*2,context.sampleRate)
-  const samples=buffer.getChannelData(0)
-  for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
-  const wind=context.createBufferSource(), filterNode=context.createBiquadFilter()
-  wind.buffer=buffer
-  wind.loop=true
-  gain.gain.value=0
-  wind.connect(filterNode).connect(gain)
-  voice.connect(gain).connect(pan).connect(master)
-  voice.start()
-  wind.start()
-  return {
-    update({phase,mode,power}){
-      const now=context.currentTime
-      const hit=mode===26?Math.exp(-Math.abs(phase-1)*26):[2,4,24].includes(mode)?Math.exp(-Math.abs(phase-.33)*27):0
-      voice.frequency.setTargetAtTime(85-53*phase+hit*14,now,.05)
-      filterNode.frequency.setTargetAtTime(175+phase*560+hit*1900,now,.035)
-      gain.gain.setTargetAtTime((.075+hit*.25)*power,now,.025)
-      pan.pan.setTargetAtTime(Math.sin(phase*10)*.55,now,.04)
-    },
-    stop(){
-      gain.gain.setTargetAtTime(0,context.currentTime,.018)
-      wind.stop(context.currentTime+.12)
-      voice.stop(context.currentTime+.12)
-      voice.onended=()=>{pan.disconnect();voice.disconnect();wind.disconnect()}
-    }
+// Effects follow visual phase, including rewind. Keep them out of the beat analyser.
+let airBuffer;
+export function effectMix({ mode, phase: t, seconds, reverse }) {
+  const peak = (at, rate) => Math.exp(-Math.abs(t - at) * rate);
+  let pitch = 94 - 47 * t, cutoff = 260 + t * 620;
+  let tone = .046, air = .055, pan = .32 * Math.sin(t * 7);
+  if (mode === 26) {
+    // Wind rises from the launch side. At contact it gives way to a low thump.
+    const age = Math.max(0, seconds - 2.35);
+    const hit = seconds >= 2.35 ? Math.exp(-age * 6) : 0;
+    const rush = t * Math.exp(-age * 11);
+    pitch = seconds < 2.35 ? 110 + t * t * 240 : 43 + 95 * hit;
+    cutoff = 440 + 2700 * rush + 1600 * hit;
+    tone = .028 * rush + .24 * hit;
+    air = .025 + .14 * rush + .15 * hit;
+    pan = .8 * (1 - t);
+  } else if (mode === 1 || mode === 7) {
+    pitch = 128 * Math.pow(.28, t);
+    pan = .66 * Math.sin(t * 14);
+    cutoff = 260 + 1450 * Math.sin(t * Math.PI);
+    tone = .08 + .045 * t;
+    air = .09;
+  } else if ([2, 4, 24].includes(mode)) {
+    const hit = peak(.33, 17);
+    pitch = 42 + 110 * hit;
+    cutoff = 360 + 3200 * hit;
+    tone = .045 + .23 * hit;
+    air = .04 + .25 * hit + (mode === 4 ? .12 * peak(.26, 8) : 0);
+  } else if (mode === 3 || mode === 6) {
+    const rubble = peak(.36, 38) + peak(.48, 30) + peak(.61, 42);
+    pitch = 49 + 60 * rubble;
+    cutoff = (mode === 6 ? 3200 : 580) + 1700 * rubble;
+    air = .05 + .18 * rubble;
+    tone = .04 + .11 * rubble;
+  } else if (mode === 5) {
+    const thunder = peak(.37, 14) + peak(.71, 14);
+    pitch = 41 + 32 * thunder;
+    tone = .025 + .18 * thunder;
+    cutoff = 1650 + thunder * 1800;
+    air = .088 + .13 * thunder;
+  } else if ([8, 14, 20, 25].includes(mode)) {
+    pitch = 180 + 280 * t;
+    cutoff = 1400 + 1900 * t;
+    tone = .026;
   }
+  if (reverse) {
+    pitch *= 1.4;
+    tone *= .55;
+    air *= .7;
+    pan *= -1;
+  }
+  return { pitch, cutoff, tone, air, pan };
+}
+
+export function soundscape() {
+  if (!audible) return null;
+  const voice = context.createOscillator(), wind = context.createBufferSource();
+  const filterNode = context.createBiquadFilter(), pan = context.createStereoPanner();
+  const toneGain = context.createGain(), airGain = context.createGain();
+  if (!airBuffer) {
+    airBuffer = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
+    const samples = airBuffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+  }
+  wind.buffer = airBuffer;
+  wind.loop = true;
+  toneGain.gain.value = airGain.gain.value = 0;
+  wind.connect(filterNode).connect(airGain).connect(pan);
+  voice.connect(toneGain).connect(pan);
+  pan.connect(master);
+  voice.start();
+  wind.start();
+  return {
+    update(fx) {
+      const now = context.currentTime;
+      const {pitch, cutoff, tone, air, pan: stereo} = effectMix(fx);
+      voice.frequency.setTargetAtTime(pitch, now, .025);
+      filterNode.frequency.setTargetAtTime(cutoff, now, .035);
+      toneGain.gain.setTargetAtTime(tone * fx.power, now, .018);
+      airGain.gain.setTargetAtTime(air * fx.power, now, .025);
+      pan.pan.setTargetAtTime(stereo, now, .04);
+    },
+    stop() {
+      const now = context.currentTime;
+      toneGain.gain.setTargetAtTime(0, now, .015);
+      airGain.gain.setTargetAtTime(0, now, .015);
+      voice.onended = () => {
+        for (const node of [voice, wind, filterNode, toneGain, airGain, pan]) node.disconnect();
+      };
+      wind.stop(now + .12);
+      voice.stop(now + .12);
+    },
+  };
 }

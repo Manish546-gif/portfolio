@@ -202,6 +202,9 @@ async function prepare() {
     .then(async (module) => {
       const prepared = module.createScene(select("canvas"), lighting);
       await prepared.ready;
+      // Exercise the lens framebuffer, reef geometry and textures before the dive.
+      // Restore the actual shot in the same task so the warmup never gets painted.
+      prepared.draw(0, 1, 1);
       scene = prepared;
       scene.draw(0, state.progress, 1);
       document.body.classList.add("rendering");
@@ -268,10 +271,13 @@ document.addEventListener("focusin", (e) => {
 // One clock controls the scroll position, shader and impact. Keep the
 // document at the hero during the short afterglow.
 let flight = null;
+const skipFlight = select("#skip-flight");
+skipFlight.onclick = land;
 function land() {
   if (!flight) return;
   flight.audio?.stop();
   flight = null;
+  skipFlight.hidden = true;
   document.body.classList.remove("returning");
   lenis.scrollTo(0, { immediate: true, force: true });
   lenis.start();
@@ -283,8 +289,14 @@ function launch() {
   menu(false);
   player.open(false);
   lenis.stop();
-  flight = { mode:26, seconds:0, phase:0, power:0, from:window.scrollY, audio:soundscape() };
+  const icon = select("#return-home svg").getBoundingClientRect();
+  const origin = current === 5 && icon.width
+    ? [(icon.left + icon.width * .90) / innerWidth, 1 - (icon.top + icon.height * .20) / innerHeight]
+    : [.97, .08];
+  flight = { mode:26, seconds:0, phase:0, power:0, from:window.scrollY, origin, audio:soundscape() };
   document.body.classList.add("returning");
+  skipFlight.hidden = false;
+  skipFlight.focus({preventScroll:true});
 }
 function fly(dt) {
   const f = flight;
@@ -298,7 +310,7 @@ function fly(dt) {
     lenis.scrollTo(y, { immediate:true, force:true });
     update();
   }
-  f.audio?.update({...f,phase:f.seconds/2.35});
+  f.audio?.update(f);
   return f;
 }
 document.addEventListener("keydown", e => {

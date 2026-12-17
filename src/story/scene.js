@@ -219,7 +219,7 @@ export function createScene(canvas, lighting) {
         const radius =
           0.364 +
           impulse +
-          0.007 * bass +
+          0.022 * bass +
           burst * 0.13 +
           0.012 * Math.cos(time * 0.42 + i * 3);
         mesh.position.set(
