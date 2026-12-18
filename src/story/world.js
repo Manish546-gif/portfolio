@@ -131,7 +131,7 @@ function island(root, kit, rock, small, underwater) {
   return grass;
 }
 
-export function buildWorld(small, rock, maps, lighting) {
+export function buildWorld(small, rock, maps, lighting, showStones = true) {
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(46, 1, 0.035, 85);
   const kit = workshop();
@@ -286,6 +286,7 @@ export function buildWorld(small, rock, maps, lighting) {
     obj.updateMatrix();
     stones.setMatrixAt(i, obj.matrix);
   }
+  stones.visible = showStones;
   work.add(stones);
   filament(
     work,

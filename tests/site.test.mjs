@@ -5,6 +5,35 @@ import assert from "node:assert/strict";
 import contact from "../api/contact.js";
 import { waterDepth } from "../src/story/water.js";
 import { readFileSync } from "node:fs";
+import { mercuryPath } from "../src/story/mercuryPath.js";
+import { Vector3, MathUtils } from "three";
+
+test("mercury separates on the dive and frames every subsequent chapter", () => {
+  for (const aspect of [390/844, 1, 16/9, 21/9]) {
+    const height = aspect < 1 ? 1/(.95*aspect) : 1;
+    const top = height*(aspect < 1 ? .35 : .5);
+    const camera = { top, bottom:top-height, right:height*aspect/2, zoom:1 };
+    const pose = new Vector3();
+    for (let i=0; i<8; i++) {
+      let previous = 0;
+      for (let step=0; step<=52; step++) {
+        const t = step/100;
+        camera.zoom = 1+.52*(MathUtils.smoothstep(t,.02,.58)-MathUtils.smoothstep(t,.38,.85));
+        mercuryPath(pose,i,t,0,i*Math.PI/4,.29,camera);
+        const radius = Math.hypot(pose.x,pose.y)*camera.zoom;
+        assert.ok(radius>previous);
+        previous = radius;
+      }
+      camera.zoom = 1;
+      for (let step=100; step<=500; step++) {
+        mercuryPath(pose,i,step/100,0,0,.29,camera);
+        assert.ok(Math.abs(pose.x)>.2*camera.right);
+        assert.ok(Math.abs(pose.x)+pose.z<camera.right);
+        assert.ok(pose.y+pose.z<top && pose.y-pose.z>camera.bottom);
+      }
+    }
+  }
+});
 
 test("depth is reversible, bounded and independent of playback", () => {
   const values = Array.from({ length: 5001 }, (_, i) => waterDepth(i / 1000));

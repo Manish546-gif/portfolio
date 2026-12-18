@@ -112,12 +112,14 @@ function keyUnderPointer(e) {
 }
 window.addEventListener("pointermove", (e) => {
   if (!scene || effects.active || e.pointerType === "touch") return;
+  if (!motion.matches && !dialog.open && !flight) scene.attract(e.clientX,e.clientY);
   document.body.style.setProperty("--mx", e.clientX + "px");
   document.body.style.setProperty("--my", e.clientY + "px");
   const key = keyUnderPointer(e);
   scene.hover(key);
   document.body.classList.toggle("over-key", key >= 0);
 });
+document.documentElement.addEventListener("pointerleave", () => scene?.attract());
 window.addEventListener("click", (e) => {
   const key = keyUnderPointer(e);
   if (key >= 0) playKey(key);

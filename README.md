@@ -43,6 +43,10 @@ Vite serves semantic HTML and plain CSS. Vanilla JavaScript keeps GSAP, Lenis an
 - src/story/keyboard.js
 - src/story/lens.js
 - src/story/main.js
+- src/story/mercury.js
+- src/story/mercuryPath.js
+- src/story/mercury.vert
+- src/story/mercury.frag
 - src/story/models.js
 - src/story/ocean.glsl
 - src/story/player.css

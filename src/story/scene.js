@@ -1,4 +1,5 @@
 import {anomaly} from './anomaly.js'
+import { mercury } from "./mercury.js";
 import { surfaceMaps } from "./textures.js";
 import { buildWorld } from "./world.js";
 import { lens } from "./lens.js";
@@ -76,7 +77,10 @@ export function createScene(canvas, lighting) {
   scene.add(light);
   const ring = new T.Group();
   scene.add(ring);
-  const rock = stone(small ? 20 : 34);
+  // Open ?hero=stones to compare the original without changing the build.
+  const liquid = new URLSearchParams(location.search).get("hero") === "stones"
+    ? null : mercury(small, uniforms);
+  const rock = liquid ? null : stone(small ? 20 : 34);
   const basalt = new T.ShaderMaterial({
     transparent: true,
     uniforms: {
@@ -118,8 +122,8 @@ export function createScene(canvas, lighting) {
         gl_FragColor=vec4(color*(.42+2.85*rock),visibility);
       }`,
   });
-  for (let i = 0; i < 8; i++) ring.add(new T.Mesh(rock, basalt));
-  const world = buildWorld(small, stone(small ? 2 : 3), maps, lighting);
+  if (rock) for (let i = 0; i < 8; i++) ring.add(new T.Mesh(rock, basalt));
+  const world = buildWorld(small, stone(small ? 2 : 3), maps, lighting, !liquid);
   const positions = new Float32Array((small ? 900 : 3200) * 3);
   for (let i = 0; i < positions.length; i++)
     positions[i] = (Math.random() - 0.5) * 2.7;
@@ -205,7 +209,7 @@ export function createScene(canvas, lighting) {
     camera.zoom = 0.6 + entrance * 0.4 + 0.52 * (pass - crest);
     basalt.uniforms.visibility.value =
       1 - T.MathUtils.smoothstep(pass, 0.65, 1);
-    ring.visible = pass < 1;
+    ring.visible = !liquid && pass < 1;
     ring.scale.setScalar(1 + pass * 4);
     camera.updateProjectionMatrix();
     if (ring.visible)
@@ -242,6 +246,7 @@ export function createScene(canvas, lighting) {
     if(fx)post.begin(renderer,fx,bass);
     renderer.clear();
     renderer.render(scene, camera);
+    liquid?.draw(renderer,camera,dt,fx?.mode===26 ? fx : null);
     film.draw(
       renderer,
       world,
@@ -290,11 +295,16 @@ export function createScene(canvas, lighting) {
   return {
     draw,
     restore:world.restore,
+    attract(x,y) {
+      if (x == null) liquid?.leave();
+      else liquid?.point(x,y,camera);
+    },
     nova() {
       novaAt = last[0];
     },
     interact(x, y) {
       cursor.set((x / innerWidth) * 2 - 1, 1 - (y / innerHeight) * 2);
+      if (liquid?.hit(x,y,camera,last[0])) return;
       if (ring.visible) {
         picker.setFromCamera(cursor, camera);
         const hit = picker.intersectObjects(ring.children, false)[0];
@@ -313,7 +323,10 @@ export function createScene(canvas, lighting) {
     ready: Promise.all([maps.ready, world.prepare(renderer)]),
     dispose() {
       window.removeEventListener("resize", resize);
-      for (const object of [light, dust, ring.children[0]]) {
+      liquid?.dispose();
+      rock?.dispose();
+      basalt.dispose();
+      for (const object of [light, dust]) {
         object.geometry.dispose();
         object.material.dispose();
       }
