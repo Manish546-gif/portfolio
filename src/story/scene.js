@@ -47,7 +47,6 @@ export function createScene(canvas, lighting) {
   renderer.autoClear = false;
   renderer.setClearColor(0, 0);
   const film = lens(small);
-  const post=anomaly(small);
   const maps = surfaceMaps(renderer);
   const scene = new T.Scene();
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 10);
@@ -62,6 +61,7 @@ export function createScene(canvas, lighting) {
   };
   const themeKeys = ["sky", "zenith", "accent", "water", "shaft", "sun"];
   for (const key of themeKeys) uniforms[key] = { value: lighting[key] };
+  const post=anomaly(small, uniforms);
   const light = new T.Mesh(
     new T.PlaneGeometry(12, 12),
     new T.ShaderMaterial({

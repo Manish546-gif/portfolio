@@ -1,5 +1,7 @@
 // Screen-space ion trail. Use the same projection origin as the hero orbit.
 uniform vec2 launchOrigin;
+uniform vec3 cometAccent, cometSky, cometWater;
+uniform float cometDepth;
 vec3 comet(vec2 unit, vec3 scene) {
   vec2 target = vec2(.5, aspect < 1. ? .65 : .5);
   vec2 path = (target-launchOrigin)*unit;
@@ -33,13 +35,17 @@ vec3 comet(vec2 unit, vec3 scene) {
   float bow = length(vec2(min(0.,along)*1.26,side));
   float nose = exp(-bow*92./scale-tail*21.);
   float light = pulse*fade;
-  vec3 ion = vec3(.11,.94,.7);
-  vec3 ice = vec3(.53,.85,1.);
+  // Match the thread above water and pick up the reef tint during the dive.
+  vec3 tint = mix(cometAccent,cometWater,.52*cometDepth);
+  vec3 ion = pow(tint/max(.001,max(tint.r,max(tint.g,tint.b))),vec3(1.45));
+  vec3 ice = mix(ion,vec3(1.),.53);
+  vec3 core = mix(ice,vec3(1.),.65);
+  vec3 smoke = mix(cometSky,cometWater,cometDepth)*.32 + ion*.14;
   float scatter = exp(-d*5.7)*light;
   vec3 base = sampleAt(uv);
   vec3 col = base*(.34+.66*smoothstep(.0,.65,age)) + base*ion*scatter*1.55;
   col += ion*scatter*(.32+eddy*.36) + ice*light*.49*exp(-d*17.);
-  col = mix(col,vec3(.28,.39,.4)+ion*.21*light,soot*exp(-age*1.8)*.68);
+  col = mix(col,smoke+ion*.21*light,soot*exp(-age*1.8)*.68);
   col += light*(ion*(vapor*(.28+eddy)+nose)+ice*fire*(.36+eddy)*exp(-tail*5.));
   // Detached streaks have individual release times, drag and cooling rates.
   if(along>0. && abs(side)<.21 && along<.74){
@@ -52,15 +58,15 @@ vec3 comet(vec2 unit, vec3 scene) {
       float spread = (rand(vec2(id,2.))-.5)*.19*life;
       vec2 delta = vec2((along-lag)*.21,side-spread+.032*life*life);
       float spark = exp(-length(delta)*(430.+seed*390.));
-      col += mix(vec3(1.,.92,.67),vec3(1.,.32,.07),life)*spark*light*(1.-life)*3.;
+      col += mix(core,ion,life)*spark*light*(1.-life)*3.;
     }
   }
   float hot = exp(-length(vec2(along*.53,side))*116./scale);
-  col += light*(vec3(3.7,3.1,2.5)*hot+vec3(1.6,1.5,1.27)*nose);
+  col += light*(core*3.4*hot+ice*1.75*nose);
   float flash = smoothstep(0.,.05,age)*exp(-age*6.);
   col += ice*shock*2.+mix(ion,vec3(1.),.56)*flash*(.7+2.*exp(-r*4.));
   float lane = rand(vec2(floor(atan(p.y,p.x)*122.),1.));
   float ejecta = exp(-abs(r-age*(.42+lane))*88.)*step(.68,lane);
-  col += vec3(1.,.7,.32)*ejecta*fade*3.*smoothstep(.0,.06,age);
+  col += mix(ion,ice,.32)*ejecta*fade*3.*smoothstep(.0,.06,age);
   return mix(scene,col,power);
 }
